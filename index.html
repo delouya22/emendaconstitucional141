@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EC 141/2026 — A Emenda e o cotejo com a RAIS Mensal</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--surface:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e3e1dc;--blue:#257de0;--blue-soft:#e6f0fc;--orange:#f47230;--orange-soft:#fdeee5;--gray:#b9b7b0;--gray-soft:#efeeea;--green:#008a17;--red:#ec4647;--chip:#ecebe6}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121212;--surface:#1c1c1c;--ink:#efefef;--ink2:#a3a3a3;--line:#313131;--blue:#338ced;--blue-soft:#162739;--orange:#e76624;--orange-soft:#33201a;--gray:#5a5954;--gray-soft:#262626;--green:#0aac23;--red:#eb6263;--chip:#2a2a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+h1{font-size:26px;line-height:1.2;margin:6px 0 4px;letter-spacing:-.01em}
+h2{font-size:19px;margin:34px 0 10px;letter-spacing:-.005em}
+h3{font-size:15px;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 14px;max-width:70ch}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:14px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:6px}
+.tabs{overflow-x:auto;white-space:nowrap}.tab{flex:none;appearance:none;border:0;background:none;color:var(--ink2);font:inherit;font-weight:600;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+section.pane{display:none}section.pane.on{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.lbl{font-size:12.5px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.note{font-size:13px;color:var(--ink2)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--chip);color:var(--ink2)}
+.tag.b{background:var(--blue-soft);color:var(--blue)}.tag.o{background:var(--orange-soft);color:var(--orange)}.tag.g{background:var(--gray-soft);color:var(--ink2)}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+@media(max-width:820px){.tl{grid-template-columns:1fr}}
+.tl>div{padding:14px 14px 14px 16px;border-left:3px solid var(--blue);background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.tl .d{font-weight:700;font-size:17px}.tl .c{font-size:12.5px;color:var(--orange);font-weight:600;margin-top:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:5px 12px;border-radius:99px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.art{display:grid;grid-template-columns:78px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.art .a{font-weight:700;font-size:15px}.art p{margin:2px 0}.art .q{color:var(--ink2);font-size:13.5px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:820px){.ba{grid-template-columns:1fr}}
+.ba .card.new{border-color:var(--blue)}
+.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
+.bar>div{min-width:2px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;font-weight:600;white-space:nowrap;overflow:hidden}
+.hb{display:grid;grid-template-columns:150px 1fr 110px;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+@media(max-width:600px){.hb{grid-template-columns:100px 1fr 84px}}
+.hb .t{height:16px;background:var(--gray-soft);border-radius:0 4px 4px 0;position:relative}
+.hb .t i{display:block;height:100%;border-radius:0 4px 4px 0}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.ctl{grid-template-columns:1fr}}
+.ctl label{font-size:13.5px;display:block;font-weight:600;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.warn{border-left:3px solid var(--orange);background:var(--orange-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:14px;margin:10px 0}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:12.5px;display:none;z-index:20;max-width:260px}
+svg text{fill:var(--ink2);font-size:11px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin:8px 0}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tl2{margin:0;padding:0;list-style:none}.tl2 li{padding:8px 0 8px 14px;border-left:3px solid var(--blue);margin-left:4px;position:relative}.tl2 li b{display:block}.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--chip);margin-left:6px}.src{font-size:12.5px;color:var(--ink2);margin-top:6px}svg.ch text.l{fill:var(--ink);font-size:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="lbl">Emenda Constitucional nº 141, de 16/10/2026</div>
+<h1>Jornada de 40 horas e dois dias de repouso semanal</h1>
+<p class="sub">Painel por fontes: a Emenda; o cotejo com a RAIS Mensal (jun/2026) e com a RAIS Anual 2025; as leituras do DIEESE e da Nota 13 do Transforma/Unicamp (PNADc); e uma aba de gráficos que põe as fontes lado a lado. Cada aba diz qual é a unidade e a metodologia da fonte.</p>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-p="emenda">A Emenda</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="rais-2026">RAIS 2026 (parcial)</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="rais-2025">RAIS 2025 (parcial)</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="dieese">DIEESE</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="nt13">NT 13 · Unicamp</button>
+  <button class="tab" role="tab" aria-selected="false" data-p="graficos">Gráficos</button>
+</div>
+
+<!-- ================= PANE 1 ================= -->
+<section class="pane on" id="p-emenda">
+<h2 style="margin-top:20px">Em três linhas</h2>
+<div class="grid g3">
+  <div class="card"><div class="lbl">Jornada</div><div class="big">44h → 40h</div><p class="note">Limite semanal do art. 7º, XIII, cai em duas etapas: 42h e depois 40h. Limite diário segue 8h.</p></div>
+  <div class="card"><div class="lbl">Repouso</div><div class="big">2 dias</div><p class="note">Repouso semanal remunerado de 2 dias, um preferencialmente aos domingos (art. 7º, XV).</p></div>
+  <div class="card"><div class="lbl">Salário</div><div class="big">sem redução</div><p class="note">Vale para contratos em curso, sem redução nominal, proporcional ou de qualquer espécie — inclusive pisos (art. 2º).</p></div>
+</div>
+
+<h2>Calendário de vigência</h2>
+<div class="tl">
+  <div><div class="lbl">Fase 0 · publicação</div><div class="d">16/10/2026</div><p class="note">Entram em vigor os demais dispositivos (art. 10, II): irredutibilidade salarial, regra do art. 8º, prazo do art. 9º. Começam a correr os prazos.</p></div>
+  <div><div class="lbl">Fase 1 · +2 meses</div><div class="d">16/12/2026</div><div class="c" data-days="2026-12-16"></div><p class="note">Teto de <b>42h</b> (art. 6º, I); vigência do inciso XV (<b>2 dias de repouso</b>, art. 10, I); cláusulas coletivas incompatíveis perdem efeito (art. 3º).</p></div>
+  <div><div class="lbl">Prazo público</div><div class="d">16/10/2027</div><div class="c" data-days="2027-10-16"></div><p class="note">Limite para aditar contratos administrativos com mão de obra direta (art. 9º). Sem aditivo, os empregados passam a ser abrangidos ao fim do prazo.</p></div>
+  <div><div class="lbl">Fase 2 · +1 ano</div><div class="d">16/12/2027</div><div class="c" data-days="2027-12-16"></div><p class="note">Teto de <b>40h</b> semanais (art. 6º, II). Convenção ou acordo pode alongar a jornada diária para distribuir as horas (art. 7º).</p></div>
+</div>
+<p class="note">Datas calculadas como publicação + 2 meses / + 1 ano a partir de 16/10/2026 (DOU, edição extra). A forma exata de contagem do prazo pode ser objeto de interpretação.</p>
+
+<h2>Antes e depois no art. 7º da Constituição</h2>
+<div class="ba">
+  <div class="card"><span class="tag g">Antes</span><h3 style="margin-top:8px">XIII — jornada</h3><p class="note">Não superior a 8h diárias e 44h semanais, facultada compensação e redução mediante acordo ou convenção coletiva.</p><h3>XV — repouso</h3><p class="note">Repouso semanal remunerado, preferencialmente aos domingos.</p></div>
+  <div class="card new"><span class="tag b">Depois</span><h3 style="margin-top:8px">XIII — jornada</h3><p class="note">Não superior a 8h diárias e <b>40h semanais</b>, facultada compensação e redução mediante acordo ou convenção coletiva.</p><h3>XV — repouso</h3><p class="note">Repouso semanal remunerado de <b>2 dias</b>, um deles preferencialmente aos domingos.</p></div>
+</div>
+
+<h2>Artigo por artigo</h2>
+<div class="chips" id="chips"></div>
+<div class="card" id="arts"></div>
+
+<h2>Pontos que a Emenda deixa para interpretação ou regulamentação</h2>
+<div class="card">
+<ul style="margin:0;padding-left:18px">
+<li><b>Fase 1 (42h) × faixas de dados.</b> O limite de 42h só alcança quem tem jornada contratual acima disso; os dados públicos agrupam “41h a 44h” — por isso o painel trata a Fase 1 como intervalo.</li>
+<li><b>Repouso de 2 dias × jornada.</b> Quem já cumpre 5×2 não muda de escala; quem trabalha 6×1 (inclusive com jornada ≤ 40h, preservada pelo art. 4º) passa a ter o inciso XV. A RAIS não registra a escala.</li>
+<li><b>Regime compensatório (§ 2º).</b> Convenção/acordo pode assegurar “na média” 2 dias de repouso no mês, com ao menos 1 dentro de cada semana — inclusive para regimes diferenciados em lei ou norma regulamentadora.</li>
+<li><b>Regimes diferenciados (§ 3º).</b> Lei futura pode dispor sobre hipóteses de jornada e repouso diferenciados, respeitados os limites dos incisos XIII, XIV e XV.</li>
+<li><b>Micro e pequenas empresas (art. 5º).</b> Lei complementar <i>poderá</i> criar medidas transitórias, condicionadas à manutenção de empregos. Ainda não existe.</li>
+<li><b>Servidores estatutários.</b> A Emenda não os cita. Pelo art. 39, § 3º, da CF, o art. 7º, XIII e XV, se estende a ocupantes de cargo público; a jornada, porém, é fixada em lei de cada ente. Tratado aqui como zona cinzenta.</li>
+</ul></div>
+</section>
+
+<!-- ================= PANE 2 ================= -->
+<section class="pane" id="p-rais-2026">
+<h2 style="margin-top:20px">RAIS Mensal, jun/2026 — o número central</h2>
+<p class="sub">Unidade: <b>vínculos formais ativos em jun/2026</b> (RAIS Mensal/MTE, divulgação de agosto/2026; Tabelas 1 e 10) — não pessoas: um trabalhador pode ter mais de um vínculo. A faixa de horas é a <b>contratual</b>.</p>
+<div class="grid g4" id="kpis"></div>
+
+<h2>Ajuste as premissas</h2>
+<div class="card">
+<div class="ctl">
+  <div><label for="sA">Da faixa “41h a 44h”, quantos estão em 41–42h? <b id="vA">0%</b></label>
+  <input type="range" id="sA" min="0" max="60" value="0" step="1">
+  <p class="note">A RAIS não separa 41–42h de 43–44h. Com 0%, assume-se que toda a faixa está em 43–44h (jornada típica de 44h): é o <b>teto</b> da Fase 1. Quem está em 41–42h só é atingido na Fase 2.</p></div>
+  <div><label for="sB">Excluir pelo art. 8º (superior + remuneração ≥ 2,5× teto do RGPS): <b id="vB">0%</b> dos beneficiados</label>
+  <input type="range" id="sB" min="0" max="10" value="0" step="0.1">
+  <p class="note">2,5 × R$ 8.475,55 (teto do RGPS em 2026) = <b>R$ 21.188,88</b>. A RAIS Mensal não publica distribuição salarial. Referências externas: RAIS 2025 tem 805.771 vínculos com remuneração ≥ 15 salários mínimos (aba RAIS 2025) e o DIEESE, pela PNADc, estima 550 mil celetistas acima de R$ 21.188,88 (aba DIEESE) — de ~1% do estoque, sem o filtro de diploma. O padrão fica em 0% porque nenhuma fonte cruza renda, diploma e jornada.</p></div>
+</div></div>
+
+<h2>Quantos são afetados, e em qual fase</h2>
+<div class="card scroll"><table id="tPhase"></table></div>
+<div class="leg"><span><i style="background:var(--blue)"></i>Atingido pelo corte de jornada</span><span><i style="background:var(--gray)"></i>Sem corte (jornada ≤ 40h)</span><span><i style="background:var(--orange)"></i>Fase 1 incerta (41–44h)</span></div>
+<div id="hbars"></div>
+
+<h2>Balanço do estoque de 62,9 milhões de vínculos</h2>
+<div class="card">
+<div class="bar" id="stack"></div>
+<div class="leg" id="stackLeg"></div>
+<div class="warn"><b>Leitura:</b> o RAIS Mensal só informa faixa de horas contratuais para parte do estoque. O restante (principalmente estatutários e militares) não tem jornada na base, então seu enquadramento depende de lei de cada ente — por isso entra como “não mensurável”, e não como beneficiado.</div>
+</div>
+
+<div class="warn" id="calout"></div>
+
+<h2>Por tipo de vínculo (Tabela 1)</h2>
+<p class="sub">A coluna “Enquadramento” é uma classificação jurídica de apoio, não uma informação do MTE.</p>
+<div class="chips" id="cchips"></div>
+<div class="card scroll"><table id="tCat"></table></div>
+<div class="grid g4" id="catKpi" style="margin-top:12px"></div>
+
+<h2>Quem tem a jornada hoje? Simulador de um vínculo</h2>
+<div class="card">
+<label for="sel" style="font-weight:600">Jornada contratual semanal atual:</label>
+<select id="sel"></select>
+<div class="grid g3" id="sim" style="margin-top:12px"></div>
+<p class="note">Salário constante (art. 2º): o valor da hora sobe na proporção da redução. Não considera horas extras, compensações nem acordos que mantenham jornada menor.</p>
+</div>
+
+<h2>Evolução do grupo acima de 40h</h2>
+<div class="card"><div id="line"></div><div class="note">Vínculos com jornada acima de 40h (41h a 44h + acima de 44h), Tabela 10. Passe o mouse sobre a linha.</div></div>
+
+<h2>Recortes do estoque (sem cruzamento com jornada)</h2>
+<div class="warn">A RAIS Mensal não cruza faixa de horas com porte, natureza jurídica ou setor. Abaixo está o <b>estoque total</b> de cada recorte, para dimensionar universos — não o número de beneficiados em cada um.</div>
+<div class="grid g2">
+  <div class="card"><h3>Porte do estabelecimento (art. 5º — possível regime transitório)</h3><div id="rPorte"></div><p class="note">Micro + pequeno porte + MEI somam <b id="mpe"></b> vínculos. O “porte” da RAIS é medido pelo número de vínculos do estabelecimento, não pelo enquadramento legal de ME/EPP.</p></div>
+  <div class="card"><h3>Natureza jurídica</h3><div id="rNJ"></div></div>
+  <div class="card"><h3>Grande grupamento de atividade</h3><div id="rSet"></div></div>
+  <div class="card"><h3>Grau de instrução (art. 8º — teto do grupo)</h3><div id="rEsc"></div><p class="note">Nível superior completo ou mais soma <b id="sup"></b>. Só uma fração ganha ≥ R$ 21.188,88 e é celetista privada: o dado de renda por escolaridade não consta da base.</p></div>
+</div>
+
+<h2>Método e limites</h2>
+<div class="card"><ul style="margin:0;padding-left:18px" class="note">
+<li>Fonte: RAIS Mensal/MTE, divulgação de agosto/2026, competência junho/2026 (Tabelas 1, 4, 6, 8, 9 e 10) e apresentação oficial. A planilha traz uma coluna adicional sem rótulo após jun/2026 (total 62.905.914); foi desconsiderada, usando-se a coluna jun/2026 que coincide com a apresentação (62.891.209).</li>
+<li>Beneficiado por redução de jornada = vínculo com faixa contratual acima de 40h. Quem já está em ≤ 40h não tem redução (art. 4º) e só é impactado pelo inciso XV, cuja população não é mensurável com estes dados.</li>
+<li>“Acima de 44h” aparece na base, embora o teto legal anterior fosse 44h; pode refletir regimes especiais ou erro de declaração. Mantido como atingido.</li>
+<li>Estatutários e militares não têm faixa de horas na base. Militares (Forças Armadas e estaduais) não têm o art. 7º, XIII e XV, estendido pela CF; os demais agentes públicos ficam em zona cinzenta.</li>
+<li>Arts. 8º (diploma superior + renda ≥ 2,5× teto) e 9º (contratos públicos) não são mensuráveis na RAIS Mensal.</li>
+</ul></div>
+</section>
+
+<!-- ================= RAIS 2025 ================= -->
+<section class="pane" id="p-rais-2025">
+<h2 style="margin-top:20px">RAIS Anual 2025 — o que muda no cotejo</h2>
+<p class="sub">Unidade: <b>vínculos ativos em 31/12/2025</b> (RAIS/MTE, divulgação de abril/2026). Diferente da Mensal, a Anual traz horas contratuais também para parte dos servidores, o que reduz o grupo “sem faixa”. As tabelas enviadas são parciais: a faixa de horas vai só até “41 a 44 horas” (não há “acima de 44h”).</p>
+<div class="grid g4" id="k25"></div>
+
+<h2>Faixa de horas contratuais, 2023–2025</h2>
+<div class="card scroll"><table id="t25h"></table></div>
+<div id="g25h" style="margin-top:10px"></div>
+
+<h2>Calibragem: RAIS Anual 2025 × RAIS Mensal (dez/2025)</h2>
+<div class="card scroll"><table id="tCal"></table></div>
+<div class="warn" id="calTxt"></div>
+
+<h2>Tipo de vínculo (Tabela 5)</h2>
+<div class="grid g2">
+ <div class="card"><h3>Vínculos ativos em 31/12/2025</h3><div id="r25v"></div><p class="note" id="r25vn"></p></div>
+ <div class="card"><h3>Vínculos não típicos celetistas (Tabela 5.1)</h3><div id="r25nt"></div><p class="note">As categorias se sobrepõem (ex.: aprendiz também pode ter jornada ≤ 30h); não somam o total de não típicos.</p></div>
+</div>
+
+<h2>Remuneração em salários mínimos (para dimensionar o art. 8º)</h2>
+<div class="card"><div id="r25rem"></div>
+<div class="warn" id="r25remTxt"></div></div>
+
+<h2>Tamanho do estabelecimento e natureza jurídica</h2>
+<div class="grid g2">
+ <div class="card"><h3>Empregados por estabelecimento (art. 5º)</h3><div id="r25tam"></div><p class="note">A contagem de empregados do estabelecimento não equivale ao enquadramento legal de MEI, ME ou EPP (que depende de receita). Serve como aproximação.</p></div>
+ <div class="card"><h3>Natureza jurídica</h3><div id="r25nj"></div></div>
+</div>
+<h2>Limites desta aba</h2>
+<div class="card"><ul class="note" style="margin:0;padding-left:18px">
+<li>O estoque “ativo em 31/12” da RAIS Anual 2025 (59,97 mi) difere do estoque de dez/2025 da RAIS Mensal (60,43 mi) e do número de 60,69 mi que aparece na apresentação do MTE. A própria nota técnica do MTE diz que divergências são esperadas.</li>
+<li>A tabela de horas da Anual exclui valores “não identificados” e não separa “acima de 44h”; o grupo > 40h aqui é, portanto, um piso em relação ao Mensal.</li>
+<li>Sem cruzamento entre jornada e tipo de vínculo ou setor: só os totais por faixa.</li></ul></div>
+</section>
+
+<!-- ================= DIEESE ================= -->
+<section class="pane" id="p-dieese">
+<h2 style="margin-top:20px">DIEESE — Síntese Especial nº 24 A (22/10/2026)</h2>
+<p class="sub">“A redução da jornada de trabalho e o fim da escala 6×1: a EC nº 141/2026.” Atualiza a Síntese nº 24, de 28/05/2026. O DIEESE é dirigido por representantes de entidades sindicais; o documento tem posição declarada em favor da redução. Abaixo, o que ele registra de fato e o que ele opina, separados.</p>
+
+<h2>Trajetória legislativa (conforme o DIEESE)</h2>
+<div class="card"><ul class="tl2">
+<li><b>PL 1.838/2026 (Poder Executivo)</b>Previa limite de 40h e dois repousos semanais de 24h, preferencialmente sábado e domingo; enviado com urgência.</li>
+<li><b>PECs 221/2019 (Reginaldo Lopes) e 8/2025 (Erika Hilton)</b>Priorizadas na Câmara; a segunda propunha 36h e escala 4×3.</li>
+<li><b>27/05/2026 — Comissão Especial e Plenário</b>Parecer do relator Leonardo Prates aprovado na Comissão por 34 a 4; o Plenário aprovou a Emenda Aglutinativa Substitutiva Global nº 1 (Paulo Pimenta e Isnaldo Bulhões Jr.), segundo o documento, em maio de 2026.</li>
+<li><b>14/10/2026 — Senado</b>Aprovada em dois turnos, 75 a 1; relator Omar Aziz, texto da Câmara sem alterações.</li>
+<li><b>16/10/2026 — Promulgação</b>Emenda Constitucional nº 141/2026.</li>
+</ul>
+<p class="note">Emendas rejeitadas pelo relator: a EMC-1 (prevalência de acordos individuais, jornadas acima do limite, incentivos fiscais; prazo de 10 anos considerado inadmissível) e a EMC-2 (regime diferenciado para “atividades essenciais”, por risco à isonomia).</p></div>
+
+<h2>O que o DIEESE registra sobre o texto</h2>
+<div class="grid g2">
+<div class="card"><h3>Transição</h3><p class="note">O substitutivo previa 42h após 60 dias e 40h após 14 meses da promulgação. O texto promulgado diz “2 meses” e “1 ano depois”. A diferença de contagem (60 dias × 2 meses) é de cerca de um dia: 15/12/2026 × 16/12/2026.</p></div>
+<div class="card"><h3>Repouso</h3><p class="note">O PL do Executivo falava em dois repousos de 24h “preferencialmente sábado e domingo”. A EC fala em dois dias, um preferencialmente aos domingos, e abre regime compensatório por negociação coletiva (média mensal; ao menos um dia a cada sete).</p></div>
+<div class="card"><h3>Art. 8º (hipersuficientes)</h3><p class="note">Equivale em 2026 a R$ 21.188,88 (2,5 × teto do RGPS), o que confere com o cálculo do painel. Não vale para servidores e empregados públicos; o repouso de 2 dias permanece.</p></div>
+<div class="card"><h3>Art. 9º (terceirizados públicos)</h3><p class="note">A redução vale após aditamento ou ao fim de 1 ano da publicação, com irredutibilidade salarial. O DIEESE aponta que esses trabalhadores podem esperar mais.</p></div>
+</div>
+
+<h2>Único número próprio do documento</h2>
+<div class="grid g3">
+<div class="card"><div class="lbl">PNADc, dez/2025</div><div class="big">550 mil</div><p class="note">vínculos celetistas com rendimento acima de R$ 21.188,88</p></div>
+<div class="card"><div class="lbl">Participação</div><div class="big">1,2%</div><p class="note">do total de celetistas</p></div>
+<div class="card"><div class="lbl">Perfil</div><div class="big">71% / 29%</div><p class="note">homens / mulheres. Sem recorte por diploma, que o art. 8º exige.</p></div>
+</div>
+<p class="note">Este é o único dado quantitativo novo da Síntese; ela não estima o total de beneficiados. Para esse cálculo, use as abas RAIS e NT 13.</p>
+
+<h2>Leitura crítica do DIEESE sobre o art. 8º e a negociação</h2>
+<div class="card"><ul class="note" style="margin:0;padding-left:18px">
+<li>Cria “divisão artificial” entre trabalhadores plenamente protegidos e outros com proteção reduzida, mesmo sob subordinação.</li>
+<li>O teto do RGPS é reajustado todo ano: gera insegurança sobre quem estaria dentro ou fora da regra, e abre espaço para reduzir futuramente o critério de 2,5×.</li>
+<li>Pelo IRPF de 2026, “alta renda” é a partir de R$ 50 mil/mês; os hipersuficientes teriam renda acima da média, mas não necessariamente poder de negociação.</li>
+<li>Para o DIEESE, a pejotização decorre em regra de iniciativa das empresas, para reduzir custos, e não da busca do trabalhador por autonomia de horário (contrapondo o argumento do relatório).</li>
+<li>Em setores que funcionam 7 dias com quadros enxutos, o DIEESE prevê reorganização do trabalho, tecnologia e, em muitos casos, mais contratações.</li></ul>
+<p class="src">Essas são posições do DIEESE. O relatório do relator, citado no mesmo documento, defende o art. 8º como estímulo ao vínculo celetista e ao combate à pejotização. O painel não inclui fontes do setor empresarial; posso acrescentá-las se você as tiver.</p></div>
+</section>
+
+<!-- ================= NT13 ================= -->
+<section class="pane" id="p-nt13">
+<h2 style="margin-top:20px">Nota de Economia nº 13 — Transforma/Unicamp (abril/2025)</h2>
+<p class="sub">“O Brasil está pronto para trabalhar menos” (Teixeira, Saliba, Lima de Oliveira e Alsisi; parceria com o CESIT/IE-Unicamp). Base: <b>PNAD Contínua, 4º trimestre de 2024</b>, jornada <b>habitualmente trabalhada</b> no trabalho principal, em <b>pessoas ocupadas</b> (formais e informais). Escrita antes da EC: o cenário relevante é o de 40h; o de 36h refere-se à PEC 8/2025.</p>
+
+<div class="grid g4" id="kN"></div>
+
+<h2>Pessoas ocupadas por faixa de horas e posição (Tabela 1 da Nota)</h2>
+<div class="card scroll"><table id="tN"></table></div>
+<p class="src">“Formais” = empregados com carteira, militares, estatutários e domésticos com carteira. “Informais” = sem carteira, conta própria e familiares auxiliares.</p>
+
+<h2>Leitura do número: três grupos</h2>
+<div class="grid g3" id="nSplit"></div>
+
+<h2>Sobrejornada (acima de 44h) por setor</h2>
+<div class="card"><div id="nSet"></div><p class="note">Transporte, alojamento/alimentação, comércio e agropecuária somam cerca de 38% dos ocupados e 52% dos que trabalham mais de 44h (segundo a Nota).</p></div>
+
+<h2>Perfil dos formais acima de 40h</h2>
+<div class="grid g2">
+ <div class="card"><div id="nPerfil"></div><p class="note">22,3 mi de formais acima de 40h = 21,5% do mercado de trabalho (Figura 3 da Nota). Entre os homens ocupados, 23% estão nessa faixa formal; entre as mulheres, 19,7%.</p></div>
+ <div class="card"><h3>Escalas de trabalho citadas</h3><ul class="note" style="margin:0;padding-left:18px">
+ <li><b>5×2</b>: a mais comum no formal, em geral 44h com compensação.</li>
+ <li><b>6×1</b>: comércio, varejo, restaurantes, indústrias contínuas; em geral 44h.</li>
+ <li><b>12×36</b>, <b>24×48</b>, <b>4×2</b>, <b>5×1</b> e revezamento.</li>
+ <li><b>Telemarketing</b>: 6h/dia e 36h semanais (CLT, art. 227), com relatos de 30h em 6×1; cerca de 470 mil vínculos (RAIS 2024), 72% mulheres.</li></ul></div>
+</div>
+
+<h2>Dado de rotatividade (Novo Caged 2024)</h2>
+<div class="card"><div id="nCaged"></div><p class="note">Percentual de desligamentos por pedido do trabalhador; média nacional: 36%. A Nota associa essas ocupações à escala 6×1.</p></div>
+
+<h2>O que a Nota diz sobre escala</h2>
+<div class="warn">Nem a RAIS nem a PNADc têm variável de escala (6×1, 5×2 etc.). A Nota afirma isso expressamente e, por isso, trabalha só com jornada. Ou seja, a PNADc não resolve a escala. Os números de “quantos estão em 6×1” seguem sem fonte oficial.</div>
+</section>
+
+<!-- ================= GRÁFICOS ================= -->
+<section class="pane" id="p-graficos">
+<h2 style="margin-top:20px">Fontes lado a lado</h2>
+<p class="sub">As bases medem coisas diferentes (vínculos × pessoas; horas contratuais × horas habituais; estoque em datas distintas). Os gráficos mostram a mesma pergunta, “quantos estão acima de 40h”, em cada base; não são somáveis.</p>
+
+<div class="card"><h3>1 · Quantos estão acima de 40h, por fonte</h3><div id="gA"></div><p class="note" id="gAn"></p></div>
+
+<div class="card" style="margin-top:12px"><h3>2 · Quanto isso pesa em cada universo</h3><div id="gB"></div><p class="note">Percentual com jornada acima de 40h sobre o universo indicado. A diferença entre bases (inclusão de servidores, horas contratuais × habituais) explica a distância entre 74% e 45%.</p></div>
+
+<div class="card" style="margin-top:12px"><h3>3 · Distribuição de horas: RAIS Mensal jun/2026 × RAIS Anual 2025 (% do estoque)</h3><div id="gC"></div></div>
+
+<div class="card" style="margin-top:12px"><h3>4 · Teto semanal de jornada pela EC 141</h3><div id="gD"></div></div>
+
+<div class="two" style="margin-top:12px">
+<div class="card"><h3>5 · Sobrejornada (&gt; 44h) por setor, PNADc 4T/2024</h3><div id="gE"></div></div>
+<div class="card"><h3>6 · Remuneração em salários mínimos (RAIS 2025)</h3><div id="gF"></div><p class="note">A linha do art. 8º (≈ 14 SM) cai dentro da faixa 10,01–15.</p></div>
+</div>
+</section>
+<div id="tip"></div>
+</div>
+
+<script>
+const D={"horas": {"Até 20h": [1584299, 1668697, 1708239, 1728607, 1741444, 1746099, 1744410, 1777053, 1795074, 1801504, 1802836, 1702301, 1725908, 1799290, 1840507, 1859999, 1868849, 1870155], "21h a 30h": [1977566, 2061275, 2094116, 2114628, 2128919, 2134197, 2137101, 2154479, 2166814, 2172332, 2174924, 2072157, 2085583, 2161765, 2196030, 2215252, 2226946, 2233213], "31h a 40h": [8689997, 8889660, 8969886, 9041848, 9082551, 9114557, 9140749, 9173813, 9207304, 9241556, 9263362, 9049741, 9116700, 9248331, 9330561, 9363914, 9395328, 9414266], "41h a 44h": [34340667, 34663321, 34692432, 34873466, 34964122, 35104154, 35206946, 35291797, 35443901, 35492386, 35550170, 35047735, 35151784, 35317327, 35474647, 35526232, 35574055, 35666504], "Acima de 44h": [1456001, 1465855, 1464342, 1472046, 1475626, 1479492, 1480515, 1483591, 1488926, 1489245, 1491823, 1476563, 1474022, 1475632, 1480536, 1482677, 1486415, 1490070]}, "meses": ["Jan/2025", "Fev/2025", "Mar/2025", "Abr/2025", "Mai/2025", "Jun/2025", "Jul/2025", "Ago/2025", "Set/2025", "Out/2025", "Nov/2025", "Dez/2025", "Jan/2026", "Fev/2026", "Mar/2026", "Abr/2026", "Mai/2026", "Jun/2026"], "cat": {"Empregado e Trabalhador Temporário|": [46156688, 48150488], "101|Empregado - Geral, inclusive o empregado público da administração direta ou indireta contratado pela CLT": [44723187, 46419604], "102|Empregado - Trabalhador rural por pequeno prazo da Lei 11.718/2008": [10030, 12735], "103|Empregado - Aprendiz": [598233, 717586], "105|Empregado - Contrato a termo firmado nos termos da Lei 9.601/1998": [114281, 156345], "106|Trabalhador temporário - Contrato nos termos da Lei 6.019/1974": [263401, 280337], "107|Empregado - Contrato de trabalho Verde e Amarelo - sem acordo para antecipação mensal da multa rescisória do FGTS": [101, 100], "108|Empregado - Contrato de trabalho Verde e Amarelo - com acordo para antecipação mensal da multa rescisória do FGTS": [81, 80], "111|Empregado - Contrato de trabalho intermitente": [447374, 563701], "Agente Público|": [11795017, 14311711], "301|Servidor público titular de cargo efetivo, magistrado, ministro de Tribunal de Contas, conselheiro de Tribunal de Contas e membro do Ministério Público": [6756826, 6894773], "302|Servidor público ocupante de cargo exclusivo em comissão": [1053893, 1401309], "303|Agente Político": [92028, 94889], "305|Servidor público indicado para conselho ou órgão deliberativo, na condição de representante do governo, órgão ou entidade da administração pública": [3827, 4789], "306|Servidor público contratado por tempo determinado, sujeito a regime administrativo especial definido em lei própria": [2759012, 4628976], "307|Militar dos Estados e Distrito Federal": [477968, 503697], "309|Agente público - Outros": [189064, 228610], "310|Servidor público eventual": [43108, 51673], "312|Auxiliar Local": [383, 414], "314|Militar das Forças Armadas": [418908, 502581], "Outros|": [367545, 429010], "201|Trabalhador avulso portuário": [22670, 23946], "202|Trabalhador avulso não portuário": [136223, 172003], "401|Dirigente sindical - Informação prestada pelo sindicato": [3352, 3525], "410|Trabalhador cedido/exercício em outro órgão/juiz auxiliar - Informação prestada pelo cessionário/destino": [163651, 185902], "721|Contribuinte individual - Diretor não empregado, com FGTS": [41649, 43634], "Total|": [58319250, 62891209]}, "tot_mes": [58319250, 59718690, 60177141, 60605068, 60860906, 61073293, 61233029, 61548850, 61845715, 61985166, 62076052, 60429428, 60853642, 61853972, 62357223, 62566569, 62726670, 62891209], "porte": {"Microempresa": 12085988, "Pequeno Porte": 6080464, "Outros": 43185046, "Microempreendedor Individual": 183733, "IGNORADO": 1355978}, "nj": {"Administração Pública": 15193908, "Entidades Empresariais": 41628441, "Entidades sem Fins Lucrativos": 4131956, "Pessoas Físicas ": 692, "Organizações Internacionais e Outras Instituições Extraterritoriais": 4357, "Não Identificado": 1931855}, "setor": {"Agropecuária": 1860812, "Indústria": 9151455, "Construção": 3042586, "Comércio": 10539034, "Serviços": 38263890, "Não identificado": 33432}, "esc": {"Analfabeto": 373087, "Até 5ª Incompleto": 1077922, "5ª Completo Fundamental": 848569, "6ª a 9ª Fundamental": 2092516, "Fundamental Completo": 3820735, "Médio Incompleto": 3205484, "Médio Completo": 33700213, "Superior Incompleto": 2562522, "Superior Completo": 12149830, "Mestrado": 457802, "Doutorado": 270402, "Pós-Graduação completa": 2332127}, "anual": {"estoque": [55316614, 57132156, 59970945], "horas": {"Até 12 horas": [712587, 777191, 734522], "13 a 15 horas": [84090, 78300, 77683], "16 a 20 horas": [981423, 1045415, 1152396], "21 a 30 horas": [1884423, 1927347, 2055903], "31 a 40 horas": [16161279, 16649271, 18378618], "41 a 44 horas": [33047052, 34172649, 35011733]}, "rem": {"Até 0,50": [505511, 539904, 598839], "0,51 a 1,00": [3436569, 3463388, 3979221], "1,01 a 1,50": [15426641, 15953893, 16803787], "1,51 a 2,00": [9867912, 9952937, 10116205], "2,01 a 3,00": [9193391, 9469267, 9591887], "3,01 a 4,00": [4256057, 4377231, 4430169], "4,01 a 5,00": [2341065, 2414972, 2437390], "5,01 a 7,00": [2409491, 2485728, 2544206], "7,01 a 10,00": [1599956, 1644260, 1649446], "10,01 a 15,00": [1067665, 1067331, 1058115], "15,01 a 20,00": [432939, 426089, 422810], "Mais de 20,00": [400451, 389307, 382961]}, "vinc": {"Celetista": [43494488, 44945374, 46127823], "Celetista Prazo Indet.": [40838088, 42044091, 43186118], "Celetista Prazo Det.": [2656400, 2901283, 2941705], "Estatutário": [5983303, 6294414, 6502635], "Estatutário RGPS": [1449220, 1473264, 1513265], "Estatutário não efetivo": [1110549, 855349, 1339893], "Contrato TMP Determinado": [42404, 43927, 45750], "Contrato Lei Municipal": [805380, 1113283, 1868691], "Contrato Lei Estadual": [1318243, 1205654, 1385596], "Outros Estatutários": [1149, 1072, 895], "Outros": [1111878, 1199819, 1186397], "Avulso": [124447, 151365, 111467], "Temporário": [244471, 267840, 247256], "Aprendiz": [547627, 597033, 661921], "Diretor": [35382, 38071, 23759], "Contrato Prazo Determinado": [159951, 145510, 141994]}, "tipico": {"Típico": [39835518, 41184833, 42261697], "Não típico": [4770848, 4960360, 5052523]}, "nt": {"Qtd Vínculos Não Típicos": [4770848, 4960360, 5052523], "Temporários": [244471, 267840, 247256], "Aprendizes": [547627, 597033, 661921], "Parcial": [428070, 445920, 386808], "Intermitente": [407027, 459188, 539703], "CEI/CAEPF*": [1326432, 1324108, 1422938], "30 Horas ou menos": [2771682, 2884956, 2908729], "Total de Vínculos Celetistas*": [44606366, 46145193, 47314220]}, "tam": {"De 1 a 4 empregados": [4696786, 4769575, 4849374], "De 5 a 9 empregados": [4495831, 4525546, 4563286], "De 10 a 19 empregados": [5237048, 5346419, 5411426], "De 20 a 49 empregados": [6552678, 6722602, 6892890], "De 50 a 99 empregados": [4664931, 4840319, 5011863], "De 100 a 249 empregados": [5709106, 5929308, 6067604], "De 250 a 499 empregados": [4533166, 4623750, 4822809], "De 500 a 999 empregados": [4509753, 4602140, 4799073], "1000 ou mais empregados": [14917315, 15772497, 17552620]}, "nj": {"Setor Público Federal": [1155024, 1273340, 1365586], "Setor Público Estadual": [3451849, 3911654, 4314672], "Setor Público Municipal": [6802622, 6506285, 7688914], "Setor Público - Outros": [26902, 29085, 34473], "Entidade Empresa Estatal": [714766, 725178, 722038], "Entidade Empresa Privada": [37708547, 39040065, 40071636], "Entidades sem Fins Lucrativos": [3689820, 3862126, 3959493], "Pessoa Física e outras Organizações Legais": [410278, 389724, 374420]}, "setor": {"Agricultura, pecuária, produção florestal, pesca e": 1812263, "Indústria geral": 9016940, "Construção": 2956623, "Comércio; reparação de veículos automotores e moto": 10486872, "Serviços": 35694977}, "serv_sub": {"Transporte, armazenagem e correio": 2878358, "Alojamento e alimentação": 2227313, "Informação, comunicação e atividades financeiras, ": 10550527, "Administração pública, defesa e seguridade social,": 18431863}}};
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const mi=n=>(n/1e6).toFixed(2).replace('.',',')+' mi';
+const pct=(a,b,d=1)=>(100*a/b).toFixed(d).replace('.',',')+'%';
+const $=s=>document.querySelector(s);
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+
+/* ---------- tabs ---------- */
+const PANES=['emenda','rais-2026','rais-2025','dieese','nt13','graficos'];
+function setTab(p){if(!PANES.includes(p))p=p==='rais'?'rais-2026':'emenda';document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('section.pane').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));try{history.replaceState(null,'','#'+p)}catch(e){}window.scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.p));
+if(location.hash.length>1)setTab(location.hash.slice(1));
+
+/* ---------- countdown ---------- */
+document.querySelectorAll('[data-days]').forEach(el=>{const d=Math.ceil((new Date(el.dataset.days+'T00:00:00')-new Date())/864e5);el.textContent=d>0?`faltam ${d} dia${d>1?'s':''}`:d===0?'é hoje':'já em vigor'});
+
+/* ---------- artigos ---------- */
+const ARTS=[
+['Art. 1º','Jornada e repouso','Altera o art. 7º da CF',['Jornada','Repouso'],'XIII: 8h diárias e 40h semanais. XV: repouso semanal de 2 dias, um preferencialmente aos domingos. § 2º: convenção ou acordo pode, excepcionalmente, adotar regime compensatório que garanta na média 2 dias de repouso no mês, com ao menos 1 em cada semana de trabalho, inclusive para regimes diferenciados. § 3º: lei pode prever regimes diferenciados dentro dos limites dos incisos XIII, XIV e XV.'],
+['Art. 2º','Irredutibilidade','Contratos em vigor',['Salário'],'A redução da jornada e o aumento do repouso valem para os contratos em curso, sem redução salarial nominal, proporcional ou de qualquer espécie — inclusive para pisos salariais.'],
+['Art. 3º','Normas coletivas','Prazo de 2 meses',['Transição','Jornada'],'Passados 2 meses da publicação, perdem efeito as cláusulas de convenções e acordos coletivos sobre jornada e repouso incompatíveis com a Emenda.'],
+['Art. 4º','Quem já está em ≤ 40h','Sem redução proporcional',['Jornada','Salário'],'A Emenda não reduz proporcionalmente jornadas já fixadas em 40h semanais ou menos, sem prejuízo do inciso XV (repouso de 2 dias).'],
+['Art. 5º','Micro e pequenas empresas','Lei complementar',['Exceções'],'Lei complementar poderá estabelecer medidas transitórias de mitigação para MEI, microempresas e empresas de pequeno porte, condicionadas à manutenção de níveis de emprego.'],
+['Art. 6º','Escalonamento','42h → 40h',['Jornada','Transição'],'I: 2 meses após a publicação, a jornada normal não excede 42h semanais. II: 1 ano depois disso, não excede 40h.'],
+['Art. 7º','Distribuição das horas','Jornada diária ampliável',['Jornada'],'No prazo do art. 6º, II, convenção ou acordo coletivo pode ampliar a duração diária para distribuir a jornada semanal do art. 6º, I, respeitado o inciso XV.'],
+['Art. 8º','Alta qualificação e renda','Fora do controle de jornada',['Exceções'],'Empregado com diploma de nível superior e remuneração mensal ≥ 2,5× o teto do RGPS fica fora das regras de duração e controle da jornada, salvo liberalidade ou previsão coletiva, respeitados o inciso XV e o § 2º. Não se aplica a empregados públicos da administração direta e indireta. Competência da Justiça do Trabalho.'],
+['Art. 9º','Contratos públicos','Aditivo para reequilíbrio',['Setor público','Transição'],'Nos contratos administrativos em vigor com emprego direto de mão de obra, a redução aplica-se após aditamento para manter o equilíbrio econômico-financeiro, em até 1 ano. Sem aditivo, os empregados são abrangidos ao fim do prazo. Contratos aditados em até 2 meses seguem os novos prazos.'],
+['Art. 10','Vigência','Duas datas',['Transição','Repouso'],'I: o inciso XV (2 dias de repouso) vale 2 meses após a publicação. II: os demais dispositivos valem na data da publicação.']
+];
+const TOPICS=['Todos','Jornada','Repouso','Salário','Exceções','Setor público','Transição'];
+let curTopic='Todos';
+function drawArts(){ $('#arts').innerHTML=ARTS.filter(a=>curTopic==='Todos'||a[3].includes(curTopic)).map(a=>`<div class="art"><div class="a">${a[0]}</div><div><h3>${a[1]} <span class="note">· ${a[2]}</span></h3><p class="q">${a[4]}</p><div style="margin-top:4px">${a[3].map(t=>`<span class="tag">${t}</span>`).join(' ')}</div></div></div>`).join('')}
+$('#chips').innerHTML=TOPICS.map(t=>`<button class="chip" aria-pressed="${t==='Todos'}" data-t="${t}">${t}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;curTopic=b.dataset.t;document.querySelectorAll('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawArts()};
+drawArts();
+
+/* ---------- dados RAIS ---------- */
+const L=D.meses.length-1;
+const H={a20:D.horas['Até 20h'][L],a30:D.horas['21h a 30h'][L],a40:D.horas['31h a 40h'][L],a44:D.horas['41h a 44h'][L],ac:D.horas['Acima de 44h'][L]};
+const TOT=D.tot_mes[L], COMH=H.a20+H.a30+H.a40+H.a44+H.ac, SEMH=TOT-COMH, LE40=H.a20+H.a30+H.a40, GT40=H.a44+H.ac;
+let pA=0,pB=0;
+function calc(){
+  const f1=H.a44*(1-pA/100)+H.ac, f2=GT40;
+  const k=1-pB/100;
+  return {f1:f1*k,f2:f2*k,f1low:H.ac*k,gt40:GT40,ex:GT40*pB/100}
+}
+function drawNums(){
+  const c=calc();
+  $('#kpis').innerHTML=[
+   ['Estoque de vínculos (jun/26)',mi(TOT),'RAIS Mensal, Tabela 1'],
+   ['Com faixa de horas informada',mi(COMH),pct(COMH,TOT)+' do estoque'],
+   ['Fase 2 (40h): atingidos',mi(c.f2),pct(c.f2,TOT)+' do estoque · '+pct(c.f2,COMH)+' dos com faixa'],
+   ['Fase 1 (42h): atingidos até',mi(c.f1),'piso certo: '+mi(c.f1low)+' (acima de 44h)']
+  ].map((k,i)=>`<div class="card" ${i==2?'style="border-color:var(--blue)"':''}><div class="lbl">${k[0]}</div><div class="big" ${i==2?'style="color:var(--blue)"':''}>${k[1]}</div><div class="note">${k[2]}</div></div>`).join('');
+  const rows=[
+   ['Até 20h',H.a20,'—','—','sem corte'],['21h a 30h',H.a30,'—','—','sem corte'],['31h a 40h',H.a40,'—','—','sem corte'],
+   ['41h a 44h',H.a44,`${fmt(H.a44*(1-pA/100)*(1-pB/100))} <span class="note">(só 43–44h)</span>`,fmt(H.a44*(1-pB/100)),'até −4h'],
+   ['Acima de 44h',H.ac,fmt(H.ac*(1-pB/100)),fmt(H.ac*(1-pB/100)),'−2h a −4h ou mais']];
+  $('#tPhase').innerHTML=`<tr><th>Faixa de horas contratuais</th><th class="n">Vínculos jun/26</th><th class="n">% com faixa</th><th class="n">Fase 1 · 42h</th><th class="n">Fase 2 · 40h</th><th>Redução do teto</th></tr>`+
+   rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${pct(r[1],COMH)}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td>${r[4]}</td></tr>`).join('')+
+   `<tr class="tot"><td>Total com faixa</td><td class="n">${fmt(COMH)}</td><td class="n">100%</td><td class="n">${fmt(c.f1)}</td><td class="n">${fmt(c.f2)}</td><td></td></tr>`+
+   `<tr><td class="note">Sem faixa na base</td><td class="n note">${fmt(SEMH)}</td><td class="n note">—</td><td class="n note" colspan="3">não mensurável — ver balanço</td></tr>`;
+  const max=Math.max(...Object.values(H));
+  const bars=[['Até 20h',H.a20,'g'],['21h a 30h',H.a30,'g'],['31h a 40h',H.a40,'g'],['41h a 44h',H.a44,'b'],['Acima de 44h',H.ac,'b']];
+  $('#hbars').innerHTML=`<div class="card">`+bars.map(b=>{
+    const col=b[2]==='b'?'var(--blue)':'var(--gray)';
+    let inner=`<i style="width:${100*b[1]/max}%;background:${col}"></i>`;
+    if(b[0]==='41h a 44h'&&pA>0){const w=100*b[1]/max;inner=`<i style="width:${w*(1-pA/100)}%;background:var(--blue);float:left;border-radius:0"></i><i style="width:${w*pA/100}%;background:var(--orange);float:left"></i>`}
+    return `<div class="hb" data-tt="${b[0]}: ${fmt(b[1])} vínculos (${pct(b[1],COMH)} dos com faixa)"><span>${b[0]}</span><div class="t">${inner}</div><span style="text-align:right;font-variant-numeric:tabular-nums">${mi(b[1])}</span></div>`}).join('')+`</div>`;
+  document.querySelectorAll('.hb').forEach(el=>{el.onmousemove=e=>showTip(e,el.dataset.tt);el.onmouseleave=hideTip});
+  // stack
+  const seg=[['Acima de 40h (corte de jornada)',GT40-c.ex,'var(--blue)'],['Excluídos pelo art. 8º (premissa)',c.ex,'var(--orange)'],['Jornada ≤ 40h (sem corte)',LE40,'var(--gray)'],['Sem faixa de horas (não mensurável)',SEMH,'var(--gray-soft)']].filter(s=>s[1]>0);
+  $('#stack').innerHTML=seg.map(s=>`<div data-tt="${s[0]}: ${fmt(s[1])} (${pct(s[1],TOT)})" style="width:${100*s[1]/TOT}%;background:${s[2]};${s[2].includes('soft')?'color:var(--ink2)':''}">${s[1]/TOT>.08?pct(s[1],TOT,0):''}</div>`).join('');
+  document.querySelectorAll('#stack>div').forEach(el=>{el.onmousemove=e=>showTip(e,el.dataset.tt);el.onmouseleave=hideTip});
+  $('#stackLeg').innerHTML=seg.map(s=>`<span><i style="background:${s[2]};outline:1px solid var(--line)"></i>${s[0]}: <b>${mi(s[1])}</b></span>`).join('');
+}
+$('#sA').oninput=e=>{pA=+e.target.value;$('#vA').textContent=pA+'%';drawNums()};
+$('#sB').oninput=e=>{pB=+e.target.value;$('#vB').textContent=pB.toFixed(1).replace('.',',')+'%';drawNums()};
+drawNums();
+
+/* ---------- categorias ---------- */
+const CL={ // código -> [classe, nota]
+'101':['A','Celetista (inclui empregado público CLT)'],'102':['A','Rural por pequeno prazo'],'105':['A','Contrato a termo (Lei 9.601)'],'106':['A','Temporário (Lei 6.019): mesmos limites'],
+'107':['A','Verde e Amarelo'],'108':['A','Verde e Amarelo'],'103':['B','Aprendiz: jornada legal de 6h/8h; sem corte de horas, mas inciso XV se aplica'],'111':['B','Intermitente: sem jornada fixa; efeito indireto (valor da hora)'],
+'201':['A','Avulso: direitos iguais aos do vínculo (art. 7º, XXXIV)'],'202':['A','Avulso: direitos iguais aos do vínculo (art. 7º, XXXIV)'],
+'301':['G','Estatutário: art. 39, § 3º estende XIII e XV; jornada fixada em lei do ente'],'302':['G','Cargo em comissão: idem'],'306':['G','Contratado por regime administrativo especial: lei própria'],
+'303':['G','Agente político'],'305':['G','Representante em conselho'],'309':['G','Agente público — outros'],'310':['G','Servidor eventual'],'312':['G','Auxiliar local'],
+'307':['X','Militar estadual/DF: art. 7º, XIII e XV, não estendido pela CF'],'314':['X','Militar das Forças Armadas: idem'],
+'401':['I','Dirigente sindical'],'410':['I','Cedido/exercício em outro órgão'],'721':['I','Diretor não empregado, com FGTS']};
+const CLS={A:['Coberto · medido por faixa','b'],B:['Coberto · efeito específico','b'],G:['Zona cinzenta · regime próprio','o'],X:['Fora da extensão do art. 7º','g'],I:['Indefinido','g']};
+const rowsC=Object.entries(D.cat).filter(([k])=>/^\d/.test(k)).map(([k,v])=>{const [cod,...nm]=k.split('|');return {cod,nome:nm.join('|'),jan:v[0],jun:v[1],cl:(CL[cod]||['I',''])[0],obs:(CL[cod]||['I',''])[1]}});
+let curCl='Todos';
+const sumCl=c=>rowsC.filter(r=>r.cl===c).reduce((a,r)=>a+r.jun,0);
+function drawCat(){
+  const rs=rowsC.filter(r=>curCl==='Todos'||r.cl===curCl).sort((a,b)=>b.jun-a.jun);
+  $('#tCat').innerHTML=`<tr><th>Cód.</th><th>Categoria</th><th class="n">Jun/2026</th><th class="n">% estoque</th><th class="n">Δ vs jan/25</th><th>Enquadramento</th></tr>`+rs.map(r=>`<tr><td>${r.cod}</td><td>${r.nome.length>70?r.nome.slice(0,68)+'…':r.nome}<div class="note">${r.obs}</div></td><td class="n">${fmt(r.jun)}</td><td class="n">${pct(r.jun,TOT)}</td><td class="n">${(100*(r.jun/r.jan-1)).toFixed(1).replace('.',',')}%</td><td><span class="tag ${CLS[r.cl][1]}">${CLS[r.cl][0]}</span></td></tr>`).join('');
+}
+$('#cchips').innerHTML=['Todos','A','B','G','X','I'].map(c=>`<button class="chip" aria-pressed="${c==='Todos'}" data-c="${c}">${c==='Todos'?'Todos':CLS[c][0]}</button>`).join('');
+$('#cchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;curCl=b.dataset.c;document.querySelectorAll('#cchips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));drawCat()};
+drawCat();
+$('#catKpi').innerHTML=['A','B','G','X'].map(c=>`<div class="card"><span class="tag ${CLS[c][1]}">${CLS[c][0]}</span><div class="big" style="font-size:26px;margin-top:6px">${mi(sumCl(c))}</div><div class="note">${pct(sumCl(c),TOT)} do estoque</div></div>`).join('');
+
+/* ---------- simulador ---------- */
+$('#sel').innerHTML=[30,36,40,41,42,43,44,46,48].map(h=>`<option value="${h}" ${h==44?'selected':''}>${h}h</option>`).join('');
+function drawSim(){
+  const h=+$('#sel').value,f1=Math.min(h,42),f2=Math.min(h,40);
+  const up=(a,b)=>a>b?'+'+((a/b-1)*100).toFixed(1).replace('.',',')+'%':'—';
+  $('#sim').innerHTML=[['Hoje',h+'h','—'],['Fase 1 · 16/12/2026',f1+'h','valor da hora '+up(h,f1)],['Fase 2 · 16/12/2027',f2+'h','valor da hora '+up(h,f2)+' · −'+(h-f2)+'h/semana']].map((x,i)=>`<div class="card" ${i==2?'style="border-color:var(--blue)"':''}><div class="lbl">${x[0]}</div><div class="big">${x[1]}</div><div class="note">${x[2]}</div></div>`).join('');
+}
+$('#sel').onchange=drawSim;drawSim();
+
+/* ---------- linha ---------- */
+(function(){
+  const gt=D.meses.map((_,i)=>D.horas['41h a 44h'][i]+D.horas['Acima de 44h'][i]);
+  const W=960,Hh=240,m={l:56,r:14,t:12,b:26};
+  const lo=Math.min(...gt)*0.99,hi=Math.max(...gt)*1.005;
+  const x=i=>m.l+(W-m.l-m.r)*i/(gt.length-1),y=v=>m.t+(Hh-m.t-m.b)*(1-(v-lo)/(hi-lo));
+  let s=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Vínculos acima de 40h por mês">`;
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${(v/1e6).toFixed(1).replace('.',',')} mi</text>`}
+  D.meses.forEach((mm,i)=>{if(i%3==0||i==gt.length-1)s+=`<text x="${x(i)}" y="${Hh-6}" text-anchor="middle">${mm.replace('/20','/')}</text>`});
+  s+=`<polyline fill="none" stroke="var(--blue)" stroke-width="2" points="${gt.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+  s+=`<line id="cx" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--ink2)" stroke-dasharray="3 3" style="display:none"/><circle id="cd" r="5" fill="var(--blue)" stroke="var(--surface)" stroke-width="2" style="display:none"/>`;
+  s+=`<rect id="hit" x="${m.l}" y="0" width="${W-m.l-m.r}" height="${Hh}" fill="transparent"/></svg>`;
+  $('#line').innerHTML=s;
+  const hit=$('#hit'),cx=$('#cx'),cd=$('#cd');
+  hit.onmousemove=e=>{const r=hit.getBoundingClientRect();const i=Math.max(0,Math.min(gt.length-1,Math.round((e.clientX-r.left)/r.width*(gt.length-1))));
+    cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.style.display='';cd.setAttribute('cx',x(i));cd.setAttribute('cy',y(gt[i]));cd.style.display='';
+    showTip(e,`<b>${D.meses[i]}</b><br>${fmt(gt[i])} vínculos > 40h<br>${pct(gt[i],D.horas['Até 20h'][i]+D.horas['21h a 30h'][i]+D.horas['31h a 40h'][i]+gt[i])} dos com faixa`)};
+  hit.onmouseleave=()=>{hideTip();cx.style.display='none';cd.style.display='none'};
+})();
+
+/* ---------- recortes ---------- */
+function rbars(el,obj,total,order){
+  const ent=order?order.map(k=>[k,obj[k]]):Object.entries(obj);
+  const max=Math.max(...ent.map(e=>e[1]));
+  $(el).innerHTML=ent.map(([k,v])=>`<div class="hb" style="grid-template-columns:130px 1fr 92px" data-tt="${k}: ${fmt(v)} (${pct(v,total)})"><span style="font-size:13px">${k}</span><div class="t"><i style="width:${100*v/max}%;background:var(--blue)"></i></div><span style="text-align:right;font-variant-numeric:tabular-nums;font-size:13px">${mi(v)}</span></div>`).join('');
+  document.querySelectorAll(el+' .hb').forEach(e=>{e.onmousemove=ev=>showTip(ev,e.dataset.tt);e.onmouseleave=hideTip});
+}
+const P=D.porte;
+rbars('#rPorte',{'Microempresa':P['Microempresa'],'Pequeno porte':P['Pequeno Porte'],'MEI':P['Microempreendedor Individual'],'Outros portes':P['Outros'],'Ignorado':P['IGNORADO']},TOT);
+$('#mpe').textContent=mi(P['Microempresa']+P['Pequeno Porte']+P['Microempreendedor Individual'])+' ('+pct(P['Microempresa']+P['Pequeno Porte']+P['Microempreendedor Individual'],TOT)+')';
+rbars('#rNJ',{'Entidades empresariais':D.nj['Entidades Empresariais'],'Administração pública':D.nj['Administração Pública'],'Sem fins lucrativos':D.nj['Entidades sem Fins Lucrativos'],'Não identificado':D.nj['Não Identificado']},TOT);
+rbars('#rSet',D.setor,TOT,['Serviços','Comércio','Indústria','Construção','Agropecuária','Não identificado']);
+const E=D.esc,sup=E['Superior Completo']+E['Mestrado']+E['Doutorado']+E['Pós-Graduação completa'];
+rbars('#rEsc',{'Até fundamental':E['Analfabeto']+E['Até 5ª Incompleto']+E['5ª Completo Fundamental']+E['6ª a 9ª Fundamental']+E['Fundamental Completo'],'Médio incompleto':E['Médio Incompleto'],'Médio completo':E['Médio Completo'],'Superior incompleto':E['Superior Incompleto'],'Superior completo ou +':sup},TOT);
+$('#sup').textContent=mi(sup)+' ('+pct(sup,TOT)+')';
+
+/* =================== NOVAS ABAS =================== */
+function hb(el,items,opt={}){ // items: {l,v,c,t,vl}
+  const max=opt.max||Math.max(...items.map(i=>i.v));
+  const lw=opt.lw||180;
+  $(el).innerHTML=items.map(i=>`<div class="hb" style="grid-template-columns:${lw}px 1fr 96px" data-tt="${(i.t||i.l+': '+fmt(i.v)).replace(/"/g,'&quot;')}"><span style="font-size:13px">${i.l}</span><div class="t"><i style="width:${Math.max(0.5,100*i.v/max)}%;background:${i.c||'var(--blue)'}"></i></div><span style="text-align:right;font-variant-numeric:tabular-nums;font-size:13px">${i.vl||mi(i.v)}</span></div>`).join('');
+  document.querySelectorAll(el+' .hb').forEach(e=>{e.onmousemove=ev=>showTip(ev,e.dataset.tt);e.onmouseleave=hideTip});
+}
+const A=D.anual, AH=A.horas, Y=['2023','2024','2025'];
+const sumA=(ks,i)=>ks.reduce((a,k)=>a+AH[k][i],0);
+const A20=i=>sumA(['Até 12 horas','13 a 15 horas','16 a 20 horas'],i);
+const bandsA=i=>({a20:A20(i),a30:AH['21 a 30 horas'][i],a40:AH['31 a 40 horas'][i],a44:AH['41 a 44 horas'][i]});
+const bandedA=i=>{const b=bandsA(i);return b.a20+b.a30+b.a40+b.a44};
+const ESTA=A.estoque[2], BA=bandedA(2), GT40A=AH['41 a 44 horas'][2];
+const DEC=11; // dez/2025 no Mensal
+const MH=k=>D.horas[k][DEC], MTOT=D.tot_mes[DEC];
+const mBanded=MH('Até 20h')+MH('21h a 30h')+MH('31h a 40h')+MH('41h a 44h')+MH('Acima de 44h');
+
+/* --- RAIS 2025 --- */
+$('#k25').innerHTML=[
+ ['Estoque ativo em 31/12/2025',mi(ESTA),'RAIS Anual, Tabela 2'],
+ ['Com faixa de horas',mi(BA),pct(BA,ESTA)+' do estoque'],
+ ['Acima de 40h (41–44h)',mi(GT40A),pct(GT40A,BA)+' dos com faixa · '+pct(GT40A,ESTA)+' do estoque'],
+ ['Sem faixa na base',mi(ESTA-BA),pct(ESTA-BA,ESTA)+' do estoque (vs. 19% no Mensal)']
+].map((k,i)=>`<div class="card" ${i==2?'style="border-color:var(--blue)"':''}><div class="lbl">${k[0]}</div><div class="big" ${i==2?'style="color:var(--blue)"':''}>${k[1]}</div><div class="note">${k[2]}</div></div>`).join('');
+const hrows=[['Até 12 horas'],['13 a 15 horas'],['16 a 20 horas'],['21 a 30 horas'],['31 a 40 horas'],['41 a 44 horas']];
+$('#t25h').innerHTML=`<tr><th>Faixa de horas contratuais</th>${Y.map(y=>`<th class="n">${y}</th>`).join('')}<th class="n">% 2025</th><th class="n">Var. 24→25</th></tr>`+
+ hrows.map(([k])=>`<tr><td>${k}</td>${AH[k].map(v=>`<td class="n">${fmt(v)}</td>`).join('')}<td class="n">${pct(AH[k][2],BA)}</td><td class="n">${(100*(AH[k][2]/AH[k][1]-1)).toFixed(1).replace('.',',')}%</td></tr>`).join('')+
+ `<tr class="tot"><td>Total com faixa</td>${[0,1,2].map(i=>`<td class="n">${fmt(bandedA(i))}</td>`).join('')}<td class="n">100%</td><td class="n">${(100*(BA/bandedA(1)-1)).toFixed(1).replace('.',',')}%</td></tr>`+
+ `<tr><td class="note">Acima de 40h (41–44h)</td>${[0,1,2].map(i=>`<td class="n note">${pct(AH['41 a 44 horas'][i],bandedA(i))}</td>`).join('')}<td class="n note" colspan="2"></td></tr>`;
+hb('#g25h',[['Até 20h',A20(2),'g'],['21 a 30h',AH['21 a 30 horas'][2],'g'],['31 a 40h',AH['31 a 40 horas'][2],'g'],['41 a 44h',GT40A,'b']].map(x=>({l:x[0],v:x[1],c:x[2]==='b'?'var(--blue)':'var(--gray)',t:`${x[0]}: ${fmt(x[1])} vínculos em 31/12/2025 (${pct(x[1],BA)} dos com faixa)`})),{lw:120});
+
+// calibragem
+const calRows=[['Até 20h',MH('Até 20h'),A20(2)],['21h a 30h',MH('21h a 30h'),AH['21 a 30 horas'][2]],['31h a 40h',MH('31h a 40h'),AH['31 a 40 horas'][2]],['41h a 44h',MH('41h a 44h'),GT40A],['Acima de 44h',MH('Acima de 44h'),null]];
+$('#tCal').innerHTML=`<tr><th>Faixa</th><th class="n">Mensal dez/2025</th><th class="n">Anual 31/12/2025</th><th class="n">Diferença (Anual − Mensal)</th></tr>`+
+ calRows.map(r=>`<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${r[2]==null?'n/d':fmt(r[2])}</td><td class="n">${r[2]==null?'—':(r[2]-r[1]>0?'+':'')+fmt(r[2]-r[1])}</td></tr>`).join('')+
+ `<tr><td>Sem faixa</td><td class="n">${fmt(MTOT-mBanded)}</td><td class="n">${fmt(ESTA-BA)}</td><td class="n">${fmt((ESTA-BA)-(MTOT-mBanded))}</td></tr><tr class="tot"><td>Estoque total</td><td class="n">${fmt(MTOT)}</td><td class="n">${fmt(ESTA)}</td><td class="n">${fmt(ESTA-MTOT)}</td></tr>`;
+const d41=GT40A-MH('41h a 44h'), d31=AH['31 a 40 horas'][2]-MH('31h a 40h');
+$('#calTxt').innerHTML=`<b>O que a calibragem mostra.</b> A faixa 41–44h praticamente coincide nas duas bases (diferença de ${fmt(Math.abs(d41))} vínculos, ${pct(Math.abs(d41),GT40A,2)}). A faixa 31–40h, ao contrário, é <b>${fmt(d31)}</b> maior na Anual, um valor da ordem do que o Mensal deixa “sem faixa” (${mi(MTOT-mBanded)} em dez/2025): é compatível com servidores que a Anual declara com jornada de 31–40h. <i>Inferência do painel, não afirmação do MTE</i>: a maior parte do grupo “não mensurável” provavelmente não sofre corte de horas, só o inciso XV (repouso). Isso sustenta ${mi(GT40)} (RAIS Mensal) como ordem de grandeza dos beneficiados pelo corte, e não esse número somado aos sem faixa.`;
+$('#calout').innerHTML=`<b>Cruzamento com a RAIS 2025.</b> A RAIS Anual traz horas para servidores: o grupo 31–40h é ${fmt(d31)} maior que no Mensal, compatível com os ${mi(SEMH)} “sem faixa” serem, em sua maior parte, jornadas de até 40h. Nesse caso, o número de beneficiados do corte de horas fica perto de ${mi(GT40)}; os servidores seriam afetados sobretudo pelo repouso de 2 dias. Detalhes na aba RAIS 2025.`;
+
+// vínculos
+const V=A.vinc, EST=[10710248,10986963,12656725];
+const vitems=[['Celetista — prazo indeterminado',V['Celetista Prazo Indet.'][2],'b'],['Celetista — prazo determinado',V['Celetista Prazo Det.'][2],'b'],['Estatutário — efetivo',V['Estatutário'][2],'o'],['Estatutário — RGPS',V['Estatutário RGPS'][2],'o'],['Estatutário — não efetivo',V['Estatutário não efetivo'][2],'o'],['Contrato por lei municipal',V['Contrato Lei Municipal'][2],'o'],['Contrato por lei estadual',V['Contrato Lei Estadual'][2],'o'],['Aprendiz',V['Aprendiz'][2],'b'],['Temporário (Lei 6.019)',V['Temporário'][2],'b'],['Avulso',V['Avulso'][2],'g']];
+hb('#r25v',vitems.map(x=>({l:x[0],v:x[1],c:x[2]==='b'?'var(--blue)':x[2]==='o'?'var(--orange)':'var(--gray)'})),{lw:190});
+$('#r25vn').innerHTML=`Celetistas: <b>${mi(V['Celetista'][2])}</b> · estatutários (todas as modalidades): <b>${mi(EST[2])}</b>, que cresceram ${(100*(EST[2]/EST[1]-1)).toFixed(1).replace('.',',')}% em 2025. Azul = celetista; laranja = regimes estatutário e de contrato administrativo.`;
+const NT=A.nt;
+hb('#r25nt',[['Jornada ≤ 30h','30 Horas ou menos'],['CEI/CAEPF','CEI/CAEPF*'],['Aprendizes','Aprendizes'],['Intermitentes','Intermitente'],['Parcial','Parcial'],['Temporários','Temporários']].map(([l,k])=>({l,v:NT[k][2],c:'var(--blue)'})),{lw:130});
+
+// remuneração
+const R=A.rem, rk=Object.keys(R);
+hb('#r25rem',rk.map((k,i)=>({l:k+' SM',v:R[k][2],c:i>=9?'var(--orange)':'var(--gray)',t:`${k} salários mínimos: ${fmt(R[k][2])} vínculos (${pct(R[k][2],ESTA)})`})),{lw:130});
+const ge15=R['15,01 a 20,00'][2]+R['Mais de 20,00'][2], b1015=R['10,01 a 15,00'][2];
+$('#r25remTxt').innerHTML=`R$ 21.188,88 equivalem a cerca de 14 salários mínimos (SM de R$ 1.518 em dez/2025). <b>${fmt(ge15)}</b> vínculos ganham ≥ 15 SM (todos acima da linha, ${pct(ge15,ESTA)} do estoque) e há mais <b>${fmt(b1015)}</b> na faixa 10,01–15 SM, parte dela acima. Teto bruto do art. 8º: até ${mi(ge15+b1015)} (${pct(ge15+b1015,ESTA)}), <i>sem</i> o filtro de diploma superior e incluindo servidores, que o § 1º do art. 8º exclui. O DIEESE estima, pela PNADc, 550 mil celetistas acima da linha em dez/2025.`;
+
+// tamanho, NJ
+hb('#r25tam',Object.entries(A.tam).map(([k,v])=>({l:k.replace(' empregados',''),v:v[2],c:/^De (1|5|10) /.test(k)?'var(--orange)':'var(--blue)'})),{lw:130});
+hb('#r25nj',Object.entries(A.nj).map(([k,v])=>({l:k,v:v[2],c:/Setor P/.test(k)?'var(--orange)':'var(--blue)'})),{lw:200});
+
+/* --- NT13 --- */
+const PN={
+ form:[183304,5203838,35719107,5129217,3847319,50082786],
+ inf:[3519211,15071150,20750883,3640784,6406694,49388723],
+ emp:[53743,470691,1962406,432947,1426391,4346178],
+ tot:[3756258,20745680,58432397,9202948,11680404,103817687]};
+const PL=['Até 14h','15 a 39h','40 a 44h','45 a 48h','49h ou mais','Total'];
+const F40=22.3e6, TOT40=41.3e6, FOR_GT44=PN.form[3]+PN.form[4], F40EXACT=PN.form[2]-(F40-FOR_GT44);
+$('#kN').innerHTML=[
+ ['Ocupados (4T/2024)',mi(PN.tot[5]),'PNADc; inclui informais'],
+ ['Formais acima de 40h','22,3 mi','21,5% do mercado (Nota)'],
+ ['Ocupados acima de 40h','41,3 mi','formais e informais'],
+ ['Acima de 44h (sobrejornada)','20,88 mi','20,1% dos ocupados']
+].map((k,i)=>`<div class="card" ${i==1?'style="border-color:var(--blue)"':''}><div class="lbl">${k[0]}</div><div class="big" ${i==1?'style="color:var(--blue)"':''}>${k[1]}</div><div class="note">${k[2]}</div></div>`).join('');
+$('#tN').innerHTML=`<tr><th>Faixa de horas habituais</th><th class="n">Formais</th><th class="n">Informais</th><th class="n">Empregadores</th><th class="n">Total</th><th class="n">% do total</th></tr>`+
+ PL.map((l,i)=>`<tr class="${i==5?'tot':''}"><td>${l}</td><td class="n">${fmt(PN.form[i])}</td><td class="n">${fmt(PN.inf[i])}</td><td class="n">${fmt(PN.emp[i])}</td><td class="n">${fmt(PN.tot[i])}</td><td class="n">${pct(PN.tot[i],PN.tot[5])}</td></tr>`).join('');
+$('#nSplit').innerHTML=[
+ ['Formais acima de 40h','22,3 mi','Cobertos diretamente pela EC. Entre eles, '+mi(FOR_GT44)+' declaram mais de 44h; os demais ('+mi(F40-FOR_GT44)+', valor implícito) ficam entre 41h e 44h.'],
+ ['Formais em exatamente 40h','≈ '+mi(F40EXACT),'Valor implícito: faixa “40 a 44h” dos formais (35,72 mi) menos os 41–44h. Esse grupo não tem corte de horas.'],
+ ['Informais e empregadores acima de 40h','≈ 19,0 mi','Fora da cobertura direta; a Nota os trata como “afetados indiretamente”, por espelhamento do formal.']
+].map(x=>`<div class="card"><div class="lbl">${x[0]}</div><div class="big" style="font-size:26px">${x[1]}</div><p class="note">${x[2]}</p></div>`).join('');
+const SOB=[['Transporte, armazenagem e correio',1928468,5993393],['Alojamento e alimentação',1741805,5746210],['Comércio e reparação de veículos',5128358,19666169],['Agropecuária',1997237,7800216],['Outros serviços',1173107,5624453],['Construção',1361049,7852936],['Indústria geral',2245527,13371583],['Informação, finanças e serviços prof./adm.',2090294,13040943],['Educação, saúde e serviços sociais',1933386,13485142],['Serviços domésticos',684824,5971080],['Administração pública',598116,5245792]];
+hb('#nSet',SOB.map(s=>({l:s[0],v:s[1]/s[2],c:s[1]/s[2]>0.25?'var(--orange)':'var(--blue)',vl:pct(s[1],s[2]),t:`${s[0]}: ${fmt(s[1])} de ${fmt(s[2])} ocupados (${pct(s[1],s[2])}) acima de 44h`})),{lw:260,max:0.35});
+hb('#nPerfil',[['Homens negros',7.8],['Homens brancos',5.6],['Mulheres negras',4.7],['Mulheres brancas',4.1],['Outros grupos',0.2]].map(x=>({l:x[0],v:x[1]*1e6,vl:x[1].toFixed(1).replace('.',',')+' mi',c:'var(--blue)'})),{lw:150});
+hb('#nCaged',[['Telemarketing',55.7],['Operadores de caixa',47.2],['Repositores de mercadorias',46.2],['Atendentes de lojas e mercados',42.9],['Vendedores',38.5],['Média nacional',36]].map((x,i)=>({l:x[0],v:x[1],vl:x[1].toFixed(1).replace('.',',')+'%',c:i==5?'var(--gray)':'var(--blue)'})),{lw:240,max:60});
+
+/* --- GRÁFICOS --- */
+const gA=[
+ {l:'RAIS Mensal jun/26 · >40h contratual',v:GT40,c:'var(--blue)',t:'41–44h + acima de 44h, vínculos, jun/2026'},
+ {l:'RAIS Anual 2025 · 41–44h contratual',v:GT40A,c:'var(--blue)',t:'vínculos em 31/12/2025; sem faixa “acima de 44h”'},
+ {l:'PNADc 4T/24 · formais >40h habitual',v:22.3e6,c:'var(--orange)',t:'pessoas ocupadas formais (carteira, estatutários, militares, domésticos c/ carteira)'},
+ {l:'PNADc 4T/24 · todos ocupados >40h',v:41.3e6,c:'var(--gray)',t:'pessoas ocupadas, incluindo informais e empregadores'}];
+hb('#gA',gA,{lw:260});
+$('#gAn').innerHTML='Azul: vínculos com jornada <i>contratual</i> acima de 40h. Laranja e cinza: pessoas com jornada <i>habitual</i> acima de 40h. Para a EC, a leitura mais direta é a de vínculos formais; o intervalo entre 22,3 mi e 37,2 mi mede a distância entre jornada habitual e contratual.';
+hb('#gB',[
+ {l:'RAIS Mensal jun/26 (com faixa)',v:GT40/COMH,vl:pct(GT40,COMH),c:'var(--blue)'},
+ {l:'RAIS Mensal jun/26 (estoque total)',v:GT40/TOT,vl:pct(GT40,TOT),c:'var(--blue)'},
+ {l:'RAIS Anual 2025 (com faixa)',v:GT40A/BA,vl:pct(GT40A,BA),c:'var(--blue)'},
+ {l:'RAIS Anual 2025 (estoque total)',v:GT40A/ESTA,vl:pct(GT40A,ESTA),c:'var(--blue)'},
+ {l:'PNADc formais (habitual)',v:22.3e6/PN.form[5],vl:pct(22.3e6,PN.form[5]),c:'var(--orange)'},
+ {l:'PNADc todos os ocupados',v:41.3e6/PN.tot[5],vl:pct(41.3e6,PN.tot[5]),c:'var(--gray)'}],{lw:230,max:1});
+// grouped bars Mensal x Anual
+(function(){
+  const cats=['Até 20h','21–30h','31–40h','41–44h','Acima de 44h','Sem faixa'];
+  const mj=[H.a20,H.a30,H.a40,H.a44,H.ac,SEMH].map(v=>v/TOT), an=[A20(2),AH['21 a 30 horas'][2],AH['31 a 40 horas'][2],GT40A,0,ESTA-BA].map(v=>v/ESTA);
+  const mx=Math.max(...mj,...an)*1.1,W=960,Hh=250,m={l:44,r:10,t:10,b:40},bw=(W-m.l-m.r)/cats.length;
+  let s=`<svg class="ch" viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Distribuição de horas Mensal e Anual">`;
+  for(let k=0;k<=4;k++){const v=mx*k/4,y=m.t+(Hh-m.t-m.b)*(1-k/4);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${(100*v).toFixed(0)}%</text>`}
+  cats.forEach((c,i)=>{const x0=m.l+i*bw+bw*0.15,w=bw*0.32;
+    [[mj[i],'var(--blue)','Mensal jun/26'],[an[i],'var(--orange)','Anual 2025']].forEach((p,j)=>{const h=(Hh-m.t-m.b)*p[0]/mx,x=x0+j*(w+2);
+      s+=`<rect x="${x}" y="${Hh-m.b-h}" width="${w}" height="${Math.max(h,0.5)}" rx="3" fill="${p[1]}" data-tt="${c} · ${p[2]}: ${(100*p[0]).toFixed(1).replace('.',',')}% do estoque${i==4&&j==1?' (n/d na Anual)':''}" class="gb"/>`});
+    s+=`<text class="l" x="${m.l+i*bw+bw/2}" y="${Hh-18}" text-anchor="middle">${c}</text>`});
+  s+='</svg><div class="leg"><span><i style="background:var(--blue)"></i>RAIS Mensal jun/2026</span><span><i style="background:var(--orange)"></i>RAIS Anual 2025</span></div>';
+  $('#gC').innerHTML=s;document.querySelectorAll('#gC .gb').forEach(e=>{e.onmousemove=ev=>showTip(ev,e.getAttribute('data-tt'));e.onmouseleave=hideTip});
+})();
+// step chart
+(function(){
+  const W=960,Hh=190,m={l:44,r:20,t:14,b:34};
+  const t0=new Date('2026-06-01'),t1=new Date('2028-03-01');
+  const x=d=>m.l+(W-m.l-m.r)*(new Date(d)-t0)/(t1-t0),y=h=>m.t+(Hh-m.t-m.b)*(1-(h-38)/(46-38));
+  const pts=[['2026-06-01',44],['2026-12-16',44],['2026-12-16',42],['2027-12-16',42],['2027-12-16',40],['2028-03-01',40]];
+  let s=`<svg class="ch" viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Teto semanal de jornada ao longo do tempo">`;
+  [38,40,42,44,46].forEach(h=>s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(h)}" y2="${y(h)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(h)+4}" text-anchor="end">${h}h</text>`);
+  s+=`<polyline fill="none" stroke="var(--blue)" stroke-width="2.5" points="${pts.map(p=>x(p[0])+','+y(p[1])).join(' ')}"/>`;
+  [['2026-10-16','Publicação',null],['2026-12-16','16/12/2026 · 42h e repouso de 2 dias',42],['2027-12-16','16/12/2027 · 40h',40]].forEach(([d,l,h],i)=>{
+    s+=`<line x1="${x(d)}" x2="${x(d)}" y1="${m.t}" y2="${Hh-m.b}" stroke="var(--ink2)" stroke-dasharray="3 3"/><text x="${x(d)+(i==2?-6:6)}" y="${m.t+12+i*14}" ${i==2?'text-anchor="end"':''}>${l}</text>`});
+  [['2026-07-01','2026-12'],['2027-01-01','2027-06'],['2027-07-01','2027-12'],['2028-01-01','2028-03']];
+  ['2026-07-01','2027-01-01','2027-07-01','2028-01-01'].forEach(d=>s+=`<text x="${x(d)}" y="${Hh-10}" text-anchor="middle">${d.slice(5,7)}/${d.slice(0,4)}</text>`);
+  s+='</svg>';$('#gD').innerHTML=s+'<p class="note">Teto da jornada normal semanal. O repouso de 2 dias (inciso XV) começa a valer na mesma data da Fase 1.</p>';
+})();
+hb('#gE',SOB.slice(0,8).map(s=>({l:s[0],v:s[1]/s[2],vl:pct(s[1],s[2]),c:s[1]/s[2]>0.25?'var(--orange)':'var(--blue)'})),{lw:210,max:0.35});
+hb('#gF',rk.map((k,i)=>({l:k,v:R[k][2],c:i>=9?'var(--orange)':'var(--gray)'})),{lw:92});
+</script>
+</body>
+</html>
