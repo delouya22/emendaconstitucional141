@@ -17,6 +17,7 @@ h3{font-size:15px;margin:0 0 4px}
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:14px 0 6px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:6px}
 .tabs{overflow-x:auto;white-space:nowrap}.tab{flex:none;appearance:none;border:0;background:none;color:var(--ink2);font:inherit;font-weight:600;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tab[aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}.subtabs:empty{display:none}.sbtn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;padding:6px 13px;border-radius:99px;cursor:pointer}.sbtn[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 section.pane{display:none}section.pane.on{display:block}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .grid{display:grid;gap:12px}
@@ -67,16 +68,15 @@ svg text{fill:var(--ink2);font-size:11px}
 <div class="wrap">
 <div class="lbl">Emenda Constitucional nº 141, de 16/10/2026</div>
 <h1>Jornada de 40 horas e dois dias de repouso semanal</h1>
-<p class="sub">Painel por fontes: a Emenda; o cotejo com a RAIS Mensal (jun/2026) e com a RAIS Anual 2025; as leituras do DIEESE e da Nota 13 do Transforma/Unicamp (PNADc); e uma aba de gráficos que põe as fontes lado a lado. Cada aba diz qual é a unidade e a metodologia da fonte.</p>
+<p class="sub">Quatro grandes abas: a Emenda; os textos do parlamento (PECs, relatórios da Câmara e do Senado); os dados (RAIS mensal 2026, RAIS anual 2025, gráficos); e as notas de análise (DIEESE, Unicamp, IPEA). Cada aba diz qual é a unidade e a metodologia da fonte.</p>
 
-<div class="tabs" role="tablist">
-  <button class="tab" role="tab" aria-selected="true" data-p="emenda">A Emenda</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="rais-2026">RAIS 2026 (parcial)</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="rais-2025">RAIS 2025 (parcial)</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="dieese">DIEESE</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="nt13">NT 13 · Unicamp</button>
-  <button class="tab" role="tab" aria-selected="false" data-p="graficos">Gráficos</button>
+<div class="tabs" role="tablist" id="top">
+  <button class="tab" role="tab" aria-selected="true" data-t="emenda">A Emenda</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="parlamento">Textos do parlamento</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="dados">Dados</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="notas">Notas de análise</button>
 </div>
+<div class="subtabs" id="sub" role="tablist"></div>
 
 <!-- ================= PANE 1 ================= -->
 <section class="pane on" id="p-emenda">
@@ -314,6 +314,183 @@ svg text{fill:var(--ink2);font-size:11px}
 <div class="card"><h3>6 · Remuneração em salários mínimos (RAIS 2025)</h3><div id="gF"></div><p class="note">A linha do art. 8º (≈ 14 SM) cai dentro da faixa 10,01–15.</p></div>
 </div>
 </section>
+<!-- ============ TEXTOS DO PARLAMENTO ============ -->
+<section class="pane" id="p-comp">
+<h2 style="margin-top:20px">Da PEC de 36h à EC 141: o que mudou de texto em texto</h2>
+<p class="sub">Seis textos passaram pelo Congresso ou foram oferecidos a ele sobre o mesmo inciso XIII do art. 7º. A tabela resume o que cada um fixa. Os detalhes de cada um estão nas sub-abas ao lado. Os resumos são paráfrases; confira o texto oficial.</p>
+<div class="card scroll"><table>
+<thead><tr><th>Texto</th><th>Jornada</th><th>Repouso / escala</th><th>Prazo</th><th>Situação</th></tr></thead>
+<tbody>
+<tr><td><b>PEC 221/2019</b><br><span class="note">Reginaldo Lopes e outros, 11/12/2019</span></td><td>36h semanais, 8h diárias</td><td>Não trata de repouso no texto</td><td>10 anos após a publicação</td><td>Principal. Admissibilidade na CCJC em 22/04/2026</td></tr>
+<tr><td><b>PEC 8/2025</b><br><span class="note">Erika Hilton e outros, 25/02/2025</span></td><td>36h semanais, 8h diárias, em 4 dias</td><td>Jornada de 4 dias por semana</td><td>360 dias após a publicação</td><td>Apensada à 221 em 09/02/2026</td></tr>
+<tr><td><b>PEC da Alforria</b><br><span class="note">Mauricio Marcon, 2024</span></td><td>Mantém 44h; contrato individual pode prever jornada flexível, inclusive por hora</td><td>Não trata</td><td>Não consta do texto</td><td>Não consta nos documentos enviados que tenha sido apensada</td></tr>
+<tr><td><b>Substitutivo da Comissão Especial</b><br><span class="note">Relator Leo Prates (Câmara)</span></td><td>40h, com 42h na etapa intermediária</td><td>2 dias de repouso, sem redução nominal ou proporcional</td><td>42h em 60 dias; 40h 12 meses depois</td><td>Prejudicado pela Emenda Aglutinativa nº 1 em 27/05/2026</td></tr>
+<tr><td><b>Emenda Aglutinativa nº 1</b><br><span class="note">Pimenta e Isnaldo Bulhões Jr.</span></td><td>40h, com 42h na etapa intermediária</td><td>2 dias, um preferencialmente aos domingos; regime compensatório por norma coletiva</td><td>42h em 2 meses; 40h 1 ano depois</td><td>Aprovada: 472×22 (1º turno) e 461×19 (2º)</td></tr>
+<tr class="tot"><td><b>EC 141/2026</b><br><span class="note">promulgada em 16/10/2026</span></td><td>40h, com 42h na etapa intermediária</td><td>Idem</td><td>16/12/2026 e 16/12/2027</td><td>Em vigor. Senado aprovou o texto da Câmara, 75×1 (fonte: DIEESE)</td></tr>
+</tbody></table></div>
+<p class="note">A coluna “Prazo” do substitutivo (60 dias, 12 meses) e a do texto aprovado (2 meses, 1 ano) diferem na contagem; o DIEESE também registra 14 meses no total para o substitutivo.</p>
+
+<h2>Linha do tempo</h2>
+<div class="card"><ul class="tl2">
+<li><b>11/12/2019 — PEC 221 apresentada</b>Proposta de 36h, vigência em 10 anos.</li>
+<li><b>28/11/2023 — retirada de pauta na CCJC</b>O primeiro relator, Tarcísio Motta, concluíra pela admissibilidade; a Comissão não deliberou.</li>
+<li><b>25/02/2025 — PEC 8 apresentada</b>Com 210 assinaturas confirmadas (mínimo exigido: 171).</li>
+<li><b>09/02/2026 — apensação</b>A PEC 8 passa a tramitar junto com a 221.</li>
+<li><b>15/04/2026 e 22/04/2026 — CCJC</b>Relator Paulo Azi vota pela admissibilidade em 15/04; a Comissão aprova por votação simbólica em 22/04.</li>
+<li><b>24/04/2026 — Comissão Especial criada</b>Instalada em 29/04; presidente Alencar Santana, relator Leo Prates.</li>
+<li><b>27/05/2026 — Plenário da Câmara</b>Aprova a Emenda Aglutinativa nº 1 em dois turnos (472×22 e 461×19; mínimo constitucional: 308).</li>
+<li><b>28/05/2026 — Senado</b>Matéria autuada; despachada à CCJ em 21/08/2026.</li>
+<li><b>14/10/2026 — Senado</b>Aprovação em dois turnos, 75 a 1, segundo o DIEESE.</li>
+<li><b>16/10/2026 — promulgação</b>EC 141/2026.</li>
+</ul></div>
+</section>
+
+<section class="pane" id="p-pec221">
+<h2 style="margin-top:20px">PEC 221/2019 — o texto original</h2>
+<p class="sub">Autor: Reginaldo Lopes e outros. Fonte: avulso da PEC 221-A/2019 (inclui a proposta original, a PEC 8/2025 apensada e o parecer da CCJC).</p>
+<div class="grid g2">
+<div class="card"><div class="lbl">O que propõe</div><p>Nova redação ao inciso XIII do art. 7º: duração normal não superior a 8h diárias e <b>36h semanais</b>, mantida a faculdade de compensação e de redução por acordo ou convenção coletiva. Entra em vigor <b>10 anos</b> após a publicação.</p></div>
+<div class="card"><div class="lbl">Justificação (resumo)</div><p>Redução da jornada como meio de preservar e criar empregos de qualidade; cita médias de jornada de países europeus e estima mais de 500 mil empregos nas regiões metropolitanas, número próximo da variação de emprego de 1988 para 1989, após a queda de 48h para 44h.</p></div>
+</div>
+<h2>Admissibilidade na CCJC (Câmara)</h2>
+<div class="card"><ul class="note" style="margin:0;padding-left:18px">
+<li>Relator Paulo Azi vota pela admissibilidade da 221 e da 8 em 15/04/2026; a CCJC adota o parecer em 22/04/2026, por votação simbólica.</li>
+<li>Sobre o impacto orçamentário: o parecer afirma que o art. 113 do ADCT não alcança PECs, mas que o tema pode ser tratado no mérito, inclusive medidas de contenção do impacto sobre Estados e Municípios.</li>
+<li>Livre iniciativa: audiências públicas apontaram risco de “engessar” a matéria se a escala de trabalho for fixada no texto constitucional, o que, segundo o relator, deveria ser examinado no mérito.</li>
+<li>O parecer registra uma possível inconsistência aritmética na PEC 8 (8h × 4 dias = 32h, não 36h), sem que isso impeça a tramitação.</li>
+</ul></div>
+</section>
+
+<section class="pane" id="p-pec8">
+<h2 style="margin-top:20px">PEC 8/2025 — 36 horas em 4 dias</h2>
+<p class="sub">Autora: Erika Hilton e outros. Apresentada em 25/02/2025; apensada à PEC 221/2019 em 09/02/2026.</p>
+<div class="grid g3">
+<div class="card"><div class="lbl">Jornada</div><div class="big">36h</div><p class="note">8h diárias, em 4 dias por semana; compensação e redução por acordo ou convenção coletiva.</p></div>
+<div class="card"><div class="lbl">Vigência</div><div class="big">360 dias</div><p class="note">após a publicação.</p></div>
+<div class="card"><div class="lbl">Assinaturas</div><div class="big">210</div><p class="note">confirmadas, contra o mínimo de 171 (um terço da Câmara).</p></div>
+</div>
+<h2>Argumentos da justificação</h2>
+<div class="card"><ul class="note" style="margin:0;padding-left:18px">
+<li>Origem em demanda social: petição do movimento Vida Além do Trabalho, citada com quase 800 mil adesões.</li>
+<li>Cita a economista Marilane Teixeira (Unicamp): redução sem corte de salário tenderia a estimular consumo, produção e contratações.</li>
+<li>Cita notas do DIEESE sobre jornadas longas, horas extras e ritmo intenso; menciona estimativas de geração de 2,5 milhões de empregos (40h) e de 6 milhões (36h), com remissão a fontes do DIEESE e do Senado.</li>
+<li>Defende o fim da escala 6x1 e a adoção da semana de 4 dias.</li>
+</ul>
+<p class="note">Os números de emprego acima são da justificação da PEC, não deste painel, e não foram checados aqui contra as fontes originais.</p></div>
+<div class="warn">A CCJC da Câmara notou que 8h por dia em 4 dias dá 32h, não 36h. O texto aprovado depois não herdou essa estrutura: fixou 40h e dois dias de repouso.</div>
+</section>
+
+<section class="pane" id="p-alforria">
+<h2 style="margin-top:20px">PEC da Alforria — alternativa de flexibilização</h2>
+<p class="sub">Autor: Dep. Mauricio Marcon (2024). Texto em sentido contrário ao das demais: mantém 44h e amplia o espaço do contrato individual. Os documentos enviados não trazem número nem andamento da proposta.</p>
+<div class="grid g2">
+<div class="card"><h3>Art. 1º — inciso XIII</h3><p class="note">Mantém 8h diárias e 44h semanais. Compensação e redução passam a poder ser pactuadas por acordo, convenção coletiva ou <b>livre pactuação direta entre empregado e empregador, inclusive por hora trabalhada</b>, prevalecendo o contrato individual sobre os instrumentos coletivos.</p></div>
+<div class="card"><h3>Art. 2º — §§ 2º e 3º</h3><p class="note">No regime reduzido, o valor mínimo da hora é proporcional ao salário mínimo ou ao piso da categoria sobre 44h; férias, 13º e FGTS seguem a proporcionalidade. O § 3º admite jornada flexível por contrato individual, respeitado o máximo de 44h.</p></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>Justificativa</h3><p class="note">Amplia a “liberdade e autonomia” do trabalhador para escolher entre o regime comum da CLT (até 44h) e um regime flexível por horas trabalhadas, com remuneração e direitos proporcionais à carga efetiva.</p></div>
+<p class="note">Ecos desse desenho aparecem nas emendas apresentadas depois: as Emendas nºs 3 e 5 de Izalci Lucas, na CCJ do Senado, restauram as 44h e admitem contrato individual “inclusive por hora trabalhada”. O relator as rejeitou (ver aba do Senado).</p>
+</section>
+
+<section class="pane" id="p-camara">
+<h2 style="margin-top:20px">Relatório da Câmara — Comissão Especial (Leo Prates)</h2>
+<p class="sub">Parecer pela aprovação das PECs 221/2019 e 8/2025 nos termos de um Substitutivo. Foi depois prejudicado pela Emenda Aglutinativa nº 1, aprovada em Plenário em 27/05/2026, mas é a exposição de motivos mais completa do texto que virou EC 141.</p>
+
+<h2>Como foi o processo</h2>
+<div class="card"><ul class="tl2">
+<li><b>24/04/2026</b>Presidente da Câmara cria a Comissão Especial.</li>
+<li><b>29/04/2026 — instalação</b>Presidente: Alencar Santana. Relator: Leo Prates. Falam os primeiros signatários das duas PECs.</li>
+<li><b>05/05/2026</b>Plano de trabalho; ouvidas, entre outras, Fecomércio/SP, CACB e o movimento Vida Além do Trabalho.</li>
+<li><b>06/05/2026 — “Diagnóstico do uso do tempo”</b>Ministro do Trabalho Luiz Marinho (a favor de 40h e 5x2), OIT, MPT e um juiz do trabalho.</li>
+<li><b>07/05/2026</b>Primeiro seminário regional, em João Pessoa/PB (programa “Câmara pelo Brasil”).</li>
+<li><b>Emendas</b>Prazo de 10 sessões a partir de 30/04. Duas emendas: nº 1 (Sérgio Turra) e nº 2 (Tião Medeiros).</li>
+</ul>
+<p class="note">Resumo parcial: o parecer lista outras audiências e seminários que não reproduzo aqui.</p></div>
+
+<h2>O que o Substitutivo faz (e por quê, segundo o relator)</h2>
+<div class="grid g2">
+<div class="card"><h3>40h e 2 dias de repouso</h3><p class="note">Jornada de 44h para 40h, sem redução nominal ou proporcional de salário, com dois dias de repouso semanal remunerado. O relator quer que a PEC fixe a regra geral e deixe escalas setoriais à negociação coletiva, para não criar uma “Constituição dentro da Constituição”.</p></div>
+<div class="card"><h3>Implantação progressiva</h3><p class="note">42h após 60 dias da promulgação; 40h doze meses depois. Justificativa: o custo por hora sobe de imediato e a transição dá tempo a investimentos, reorganização e ganhos de produtividade. Invoca a Recomendação nº 116 da OIT (redução progressiva até 40h, sem perda salarial).</p></div>
+<div class="card"><h3>Simples Nacional</h3><p class="note">Autoriza lei complementar a prever medidas de mitigação para MEI, microempresas e pequenas, condicionadas à manutenção dos níveis de emprego.</p></div>
+<div class="card"><h3>“Hipersuficientes” (art. 8º)</h3><p class="note">Empregado com diploma superior e remuneração mensal igual ou superior a 2,5 vezes o teto do RGPS fica fora das regras de duração e controle de jornada, salvo liberalidade ou norma coletiva, preservados os dois dias de repouso. O relator vê aí um combate à “pejotização”, e diz que não reduz direitos. O DIEESE contesta (ver aba DIEESE).</p></div>
+<div class="card"><h3>Contratos públicos com mão de obra</h3><p class="note">A redução se aplica, nos contratos administrativos em curso, por meio de aditamento para manter o equilíbrio econômico-financeiro, a formalizar em até um ano.</p></div>
+<div class="card"><h3>Emendas da Comissão</h3><p class="note">Rejeitadas. A nº 1 previa vigência em 10 anos, jornada de 44h para “atividades essenciais”, prevalência de acordo individual e incentivos fiscais; a nº 2, 40h com exceção das atividades essenciais (44h) e vigência em 10 anos. O relator considerou inadmissíveis o art. 4º da nº 1 e o art. 3º da nº 2.</p></div>
+</div>
+
+<h2>Dados que o relatório cita</h2>
+<div class="grid g3">
+<div class="card"><div class="lbl">Escala 6x1 (MTE, eSocial)</div><div class="big">14,8 mi</div><p class="note">33,2% dos vínculos com escala identificada. A 5x2: 29,7 mi (66,8%). Base: 47,7 mi de vínculos celetistas, sem 12x36 e revezamento; cerca de 3 mi não classificados.</p></div>
+<div class="card"><div class="lbl">Contratados a 44h</div><div class="big">74%</div><p class="note">dos vínculos celetistas (cerca de 37,2 mi, segundo o MTE). O IPEA chega a 74% na RAIS 2023, sobre vínculos com jornada declarada.</p></div>
+<div class="card"><div class="lbl">Massa de rendimentos</div><div class="big">4,7%</div><p class="note">impacto direto estimado pelo MTE. Mais de 50% dos celetistas não recebem hora extra; entre os que recebem, a média é de cerca de 3h semanais.</p></div>
+</div>
+<div class="card" style="margin-top:12px"><h3>Perfil da escala 6x1 (MTE)</h3><p class="note">Atinge 38% dos jovens de 18 a 24 anos, contra 33% dos de 30 a 39; 37% dos celetistas com ensino médio incompleto e 35% dos com médio completo. Solteiros: 9 mi de vínculos; casados: 3 mi.</p>
+<p class="note"><b>Atenção:</b> esses números do MTE vêm de apresentação feita na Comissão e são reproduzidos pelo relatório. Não tenho o estudo original; trate como informação de segunda mão. É a única fonte entre as que você enviou com recorte por escala 6x1.</p></div>
+
+<h2>Impacto econômico: o que o relatório expõe</h2>
+<div class="card scroll"><table>
+<thead><tr><th>Fonte</th><th>Cenário</th><th>Estimativa citada</th></tr></thead>
+<tbody>
+<tr><td>Fiemg e FGV/IBRE</td><td>44h → 36h</td><td>Queda de até 16% do PIB, perda de até 18 mi de empregos, −R$ 2,9 tri no faturamento, custo por hora até 18% maior</td></tr>
+<tr><td>FecomercioSP</td><td>36h / 40h</td><td>Custo da hora +20% a 22% (36h); R$ 158 bi a mais na folha (40h)</td></tr>
+<tr><td>CNI</td><td>36h</td><td>+20,7% nos gastos com pessoal</td></tr>
+<tr><td>IPEA (NT 123, RAIS 2023)</td><td>40h</td><td>Custo comparável a reajustes históricos do salário mínimo; efeito sobre o custo operacional inferior a 1% em indústria e comércio</td></tr>
+</tbody></table></div>
+<p class="note">O relator observa que as projeções mais pessimistas partem de modelos estáticos e do cenário de 36h (queda de 18,2% na jornada), enquanto 44→40h é cerca de 9,1%. Conclui que não há base metodologicamente incontroversa para um número único de impacto orçamentário, e que isso não impede a deliberação. Cita experiências de 1988 (48→44h; sem efeito estatisticamente significativo sobre desemprego em 12 meses, em contexto de alta inflação), Portugal (1996) e Chile (2020).</p>
+<p class="src">Posições do relatório, não conclusões deste painel. As estimativas das entidades empresariais e do IPEA vêm de estudos distintos e não são comparáveis entre si (cenários e métodos diferentes).</p>
+</section>
+
+<section class="pane" id="p-senado">
+<h2 style="margin-top:20px">Relatório do Senado — CCJ (Omar Aziz)</h2>
+<p class="sub">Parecer da CCJ sobre a PEC 221/2019, tal como aprovada pela Câmara. A matéria foi autuada no Senado em 28/05/2026 e despachada à CCJ em 21/08/2026; o arquivo enviado traz data de 27/08/2026 no nome. O trecho que recebi termina na análise da Emenda nº 11, sem a parte dispositiva do voto; pelo DIEESE, o Senado aprovou o texto sem alterações.</p>
+
+<h2>Constitucionalidade e mérito, em resumo</h2>
+<div class="grid g2">
+<div class="card"><h3>Admissibilidade</h3><p class="note">Sem ofensa a cláusulas pétreas; número de assinaturas atendido; sem vedação circunstancial; votada em dois turnos com quórum muito acima de três quintos; técnica legislativa conforme a LC 95/1998.</p></div>
+<div class="card"><h3>Mérito</h3><p class="note">44h vigoram desde 1988; revisão é “atualização” e não ruptura. Cita a NT 123 do IPEA (RAIS 2023): de mais de 44 mi de vínculos celetistas, mais de 31 mi com jornada de 44h; 80% dos vínculos com mais de 40h ganham até 2 SM (90% até 3 SM); 83% dos vínculos com médio completo ou menos têm mais de 40h, contra 53% entre os com superior.</p></div>
+<div class="card"><h3>Saúde e vida pessoal</h3><p class="note">Defende o segundo dia de repouso como núcleo da proposta, com efeitos sobre descanso, acidentes e conciliação com cuidado de familiares, em especial para mulheres. Afirma que a produtividade decai sob jornadas longas e concentradas.</p></div>
+<div class="card"><h3>Comparação internacional</h3><p class="note">Menciona Colômbia, Chile e México, que adotaram cronogramas de redução, e o padrão de 40h da OIT.</p></div>
+</div>
+
+<h2>As 12 emendas na CCJ e a resposta do relator</h2>
+<div class="card scroll"><table>
+<thead><tr><th>Grupo</th><th>Emendas e autores</th><th>O que propõem</th><th>Resposta do relator</th></tr></thead>
+<tbody>
+<tr><td>Manter 44h</td><td>3, 4, 5 (Izalci Lucas)</td><td>Restaurar 44h no inciso XIII e remeter a redução à negociação coletiva; a 4 acrescenta desoneração parcial da folha; a 5 admite contrato individual “inclusive por hora”</td><td>Rejeitadas: esvaziam o objeto da PEC e o art. 230, II, do RISF veda emenda em sentido contrário; a faculdade de reduzir por norma coletiva já existe desde 1988</td></tr>
+<tr><td>Exceções acima do teto</td><td>2 (em parte, Hermes Klann), 10 (Oriovisto Guimarães), 12 (Hamilton Mourão)</td><td>Permitir por lei ou norma coletiva jornada “de até 44h” (2 e 10); regimes como 12x36, 4x4 e 3x3 por norma coletiva, com apuração de compensação (12)</td><td>Rejeitadas: reabrem o teto e tornam o inciso XIII supletivo; o 12x36 já é lícito desde a Lei 13.467/2017 e a negociação coletiva tem respaldo no Tema 1.046 do STF</td></tr>
+<tr><td>Suprimir o art. 3º</td><td>2 (em parte) e 6</td><td>Manter cláusulas coletivas incompatíveis até o fim de sua vigência</td><td>Rejeitadas: sem o art. 3º, instrumentos de até 2 anos criariam regime dual na mesma categoria</td></tr>
+<tr><td>Dilatar a transição</td><td>1 e 7 (idênticas), 8, 9</td><td>Escalonar a redução em quatro anos, à razão de 1h por ano; adiar o 2º dia de repouso para o ano seguinte à promulgação</td><td>Rejeitadas: a transição já é escalonada; as emendas quadruplicam o prazo sem estudo de impacto; a nº 9 atinge o núcleo da proposta (fim da 6x1)</td></tr>
+<tr><td>Redação do art. 9º</td><td>11 (Hermes Klann)</td><td>Incluir o repouso no aditamento de contratos públicos</td><td>Preocupação “legítima”, mas a solução produziria o resultado inverso, segundo o relator</td></tr>
+</tbody></table></div>
+<p class="src">Exposição das razões do relator. As emendas refletem posições de parte dos senadores e do setor produtivo; o parecer não reproduz estimativas de custo próprias.</p>
+</section>
+
+<!-- ============ NOTAS DE ANÁLISE: IPEA ============ -->
+<section class="pane" id="p-ipea">
+<h2 style="margin-top:20px">IPEA — Boletim Mercado de Trabalho nº 82 (out/2026) e NT 123</h2>
+<p class="sub">O IPEA é fundação pública do Executivo federal. O boletim traz duas notas técnicas sobre o tema da jornada; a Nota Técnica Disoc nº 123 (fev/2026) não foi enviada, e é conhecida aqui pelos pareceres da Câmara e do Senado.</p>
+
+<h2>Horas de trabalho no Brasil nas últimas décadas (Lima, Fernandes e Foguel)</h2>
+<div class="grid g3">
+<div class="card"><div class="lbl">Jornada média habitual, 1992</div><div class="big">42,8h</div><p class="note">semanais, de todos os trabalhos remunerados, ocupados de 15 anos ou mais (PNADc).</p></div>
+<div class="card"><div class="lbl">Idem, 2025</div><div class="big">39,1h</div><p class="note">queda de 8,6%; estabilizada em torno de 39h desde meados da década de 2010.</p></div>
+<div class="card"><div class="lbl">Principal achado</div><div class="big">Margem extensiva</div><p class="note">diferenças de horas por adulto vêm mais da taxa de ocupação (idade, gênero, UF) do que da jornada dos ocupados.</p></div>
+</div>
+<div class="warn">Como ler a média de 39,1h ao lado dos 44h contratuais: a média da PNADc inclui informais, conta-própria, meio período e todos os empregos; os 44h são o teto contratual de vínculos celetistas na RAIS. Bases e conceitos diferentes, sem contradição.</div>
+
+<h2>Intensidade e produtividade (Zen, Gontijo e Almeida, a partir de Sadi Dal Rosso)</h2>
+<div class="card"><p>Artigo conceitual e bibliográfico, sem estimativa empírica. Argumenta que “produtividade” é usada no debate como categoria homogênea quando pode designar duas coisas: ganhos por tecnologia, qualificação e reorganização, ou maior <b>intensidade</b> (ritmo, metas, menos pausas) dentro do mesmo tempo. Daí a preocupação de que a redução formal da jornada seja compensada por pressão maior sobre quem trabalha.</p>
+<ul class="note" style="padding-left:18px;margin:8px 0 0">
+<li>Registra a posição empresarial: a CNI estimou que 40h poderiam elevar os custos com empregados formais em até R$ 267,2 bi por ano; Fiesp, Firjan, Fiergs e Fecomercio/SP associam a medida, sem ganhos equivalentes de produtividade, a risco para competitividade, preços e informalidade.</li>
+<li>Cita a NT 123 do IPEA: o maior custo da hora não implica, mecanicamente, queda de produção ou de emprego; depende do peso do trabalho no custo do setor e da reação das empresas.</li>
+</ul></div>
+
+<h2>NT 123 (Pateo, Melo e Círiaco, fev/2026), via pareceres</h2>
+<div class="grid g2">
+<div class="card"><div class="lbl">Contratados a 44h (RAIS 2023, CLT)</div><div class="big">74%</div><p class="note">dos vínculos com jornada declarada. Remuneração média de cerca de R$ 2.628 nos vínculos de 44h, contra R$ 6.211 nos de 40h, e maior rotatividade.</p></div>
+<div class="card"><div class="lbl">Perfil dos vínculos &gt; 40h</div><div class="big">80%</div><p class="note">ganham até 2 SM (90% até 3 SM). Mais de 83% dos vínculos com ensino médio completo ou menos têm jornada acima de 40h; entre os com superior completo, 53%.</p></div>
+</div>
+<p class="note">A nota distingue jornada de escala: como RAIS e IBGE não registram a distribuição dos dias, usa vínculos &gt; 40h como aproximação para a escala 6x1. Isso é uma aproximação, não uma medida direta.</p>
+</section>
+
 <div id="tip"></div>
 </div>
 
@@ -328,9 +505,23 @@ function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Ma
 function hideTip(){tip.style.display='none'}
 
 /* ---------- tabs ---------- */
-const PANES=['emenda','rais-2026','rais-2025','dieese','nt13','graficos'];
-function setTab(p){if(!PANES.includes(p))p=p==='rais'?'rais-2026':'emenda';document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));document.querySelectorAll('section.pane').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));try{history.replaceState(null,'','#'+p)}catch(e){}window.scrollTo(0,0)}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.p));
+const NAV={emenda:[['emenda','A Emenda']],
+parlamento:[['comp','Comparativo e linha do tempo'],['pec221','PEC 221/2019'],['pec8','PEC 8/2025'],['alforria','PEC da Alforria'],['camara','Relatório da Câmara'],['senado','Relatório do Senado']],
+dados:[['rais-2026','RAIS 2026 (parcial)'],['rais-2025','RAIS 2025 (parcial)'],['graficos','Gráficos']],
+notas:[['dieese','DIEESE'],['nt13','NT 13 · Unicamp'],['ipea','IPEA']]};
+const LEAF={};Object.keys(NAV).forEach(t=>NAV[t].forEach(x=>LEAF[x[0]]=t));
+function setTab(p){
+ if(NAV[p])p=NAV[p][0][0];
+ if(p==='rais')p='rais-2026';
+ if(!LEAF[p])p='emenda';
+ const t=LEAF[p];
+ document.querySelectorAll('#top .tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+ const sub=$('#sub');sub.innerHTML='';
+ if(NAV[t].length>1)NAV[t].forEach(x=>{const b=document.createElement('button');b.className='sbtn';b.setAttribute('role','tab');b.textContent=x[1];b.setAttribute('aria-selected',x[0]===p);b.onclick=()=>setTab(x[0]);sub.appendChild(b)});
+ document.querySelectorAll('section.pane').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+ try{history.replaceState(null,'','#'+p)}catch(e){}
+ window.scrollTo(0,0)}
+document.querySelectorAll('#top .tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 if(location.hash.length>1)setTab(location.hash.slice(1));
 
 /* ---------- countdown ---------- */
@@ -597,6 +788,7 @@ hb('#gB',[
 })();
 hb('#gE',SOB.slice(0,8).map(s=>({l:s[0],v:s[1]/s[2],vl:pct(s[1],s[2]),c:s[1]/s[2]>0.25?'var(--orange)':'var(--blue)'})),{lw:210,max:0.35});
 hb('#gF',rk.map((k,i)=>({l:k,v:R[k][2],c:i>=9?'var(--orange)':'var(--gray)'})),{lw:92});
+
 </script>
 </body>
 </html>
